@@ -1,0 +1,221 @@
+# WE KITCHEN — Project Status
+
+Last updated: 2026-11-30
+
+## Stage 1 — Project Foundation
+
+Status: CORE COMPLETED
+
+- [x] Laravel project created
+- [x] React configured
+- [x] Inertia configured
+- [x] Tailwind configured
+- [x] MySQL database configured
+- [x] WE HOTEL branding
+- [x] Login interface
+- [x] Admin account created
+- [x] Kitchen Staff account created
+- [x] Admin login verified
+- [x] Kitchen Staff login verified
+
+## Stage 1.5 — Project Standardization
+
+Status: IN PROGRESS
+
+- [x] Consolidate migration history
+- [x] Remove old add migration record
+- [x] Verify employee foreign key
+- [x] Preserve existing user accounts
+- [ ] Verify local migration source files
+- [ ] Verify three-role database enum
+- [ ] Verify Artisan migration status
+- [ ] Test fresh installation on isolated MySQL
+- [ ] Create project specification
+- [ ] Create architecture documentation
+- [ ] Create project status documentation
+- [ ] Verify existing authentication tests
+- [ ] Standardize environment configuration
+
+## Stage 1.6 — TypeScript Migration
+
+Status: IN PROGRESS
+
+- [ ] Install TypeScript dependencies
+- [ ] Configure tsconfig.json
+- [ ] Configure Vite TSX entry point
+- [ ] Update Blade entry point
+- [ ] Migrate React JSX files to TSX
+- [ ] Create shared authentication types
+- [ ] Create authentication hooks
+- [ ] Verify TypeScript strict checking
+- [ ] Verify production frontend build
+- [ ] Verify Laravel automated tests
+- [ ] Verify Admin login
+- [ ] Verify Kitchen Staff login
+- [ ] Verify role access restrictions
+- [ ] Update project documentation
+
+## Stage 2 — Foundation Revision
+
+Status: PENDING
+
+- [ ] Admin role
+- [ ] Resto Staff role implementation
+- [ ] Kitchen Staff role verification
+- [ ] Role authorization
+- [ ] Account creation command
+- [ ] Department master data
+- [ ] Admin layout
+- [ ] Mobile Resto layout
+- [ ] Kitchen layout
+- [ ] Role-based navigation
+- [ ] Authentication tests
+
+## Stage 3 — Master Data
+
+Status: PENDING
+
+- [ ] Employees
+- [ ] Menu categories
+- [ ] Menu groups
+- [ ] Menu aliases
+- [ ] Food and beverage menus
+- [ ] Preparation stations
+- [ ] Location categories
+- [ ] Order locations
+- [ ] Shift master data
+- [ ] Historical shift schedules
+
+## Stage 4 — Restaurant Ordering
+
+Status: PENDING
+
+- [ ] Order sessions
+- [ ] Automatic CO generation
+- [ ] Mobile ordering
+- [ ] Menu search
+- [ ] Item quantity
+- [ ] Item notes
+- [ ] Duplicate submission protection
+- [ ] Order cancellation
+- [ ] Order history
+
+## Stage 5 — Thermal Printing
+
+Status: PENDING
+
+- [ ] Receipt templates
+- [ ] Printer routing
+- [ ] Print queue
+- [ ] Simulation driver
+- [ ] USB driver
+- [ ] LAN driver
+- [ ] Windows Print Gateway
+- [ ] Test print
+- [ ] Automatic printing
+- [ ] Manual print
+- [ ] Reprint
+- [ ] Retry handling
+- [ ] Gateway monitoring
+- [ ] Physical USB printer testing
+- [ ] Physical LAN printer testing
+
+## Stage 6 — Kitchen Display
+
+Status: PENDING
+
+- [ ] Incoming kitchen orders
+- [ ] Real-time updates
+- [ ] Preparation status
+- [ ] Ready status
+- [ ] Cancellation notification
+- [ ] Order alerts
+
+## Stage 7 — Kitchen Shift Operations
+
+Status: PENDING
+
+- [ ] Shift sessions
+- [ ] Employee assignments
+- [ ] Working shift
+- [ ] Reporting shift
+- [ ] Middle Shift support
+- [ ] Overnight operations
+- [ ] Food fulfillment
+- [ ] Actual output tracking
+
+## Stage 8 — Order Recap
+
+Status: PENDING
+
+- [ ] Combined menu quantities
+- [ ] Individual CO details
+- [ ] Copy recap
+- [ ] Print recap
+- [ ] Close order session
+- [ ] Location transfer
+
+## Stage 9 — Analytics
+
+Status: PENDING
+
+- [ ] Admin dashboard
+- [ ] Order analytics
+- [ ] Food analytics
+- [ ] Beverage analytics
+- [ ] Shift analytics
+- [ ] Employee analytics
+
+## Stage 10 — Reporting
+
+Status: PENDING
+
+- [ ] Advanced filters
+- [ ] Filtered grand totals
+- [ ] Excel export
+- [ ] PDF export
+- [ ] CSV export
+- [ ] Historical Excel import
+
+## Stage 11 — Security and Testing
+
+Status: PENDING
+
+- [ ] Authorization testing
+- [ ] Admin two-factor authentication
+- [ ] Audit logs
+- [ ] Concurrent order testing
+- [ ] Printer failure testing
+- [ ] Network failure testing
+- [ ] Responsive UI testing
+- [ ] Backup and recovery testing
+
+## Stage 12 — Deployment
+
+Status: PENDING
+
+- [ ] IDCloudHost VPS
+- [ ] Production domain
+- [ ] Ubuntu configuration
+- [ ] Nginx
+- [ ] PHP-FPM
+- [ ] Production MySQL
+- [ ] HTTPS
+- [ ] Queue worker
+- [ ] Deployment script
+- [ ] Backup automation
+- [ ] Windows Gateway installation
+- [ ] PWA configuration
+- [ ] Hotel acceptance testing
+
+## Important Constraints
+
+- Do not introduce menu prices.
+- Do not introduce payment processing.
+- Do not require Resto Staff shifts.
+- Every additional order creates a new CO.
+- Preserve existing operational data.
+- Never use destructive migration commands
+  on the main database.
+- Do not mark untested features as completed.
+- Update documentation after each module.
