@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\WorkspaceAccess;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,19 +14,11 @@ class EnsureActiveUser
         Request $request,
         Closure $next
     ): Response {
-        $user = $request->user();
-
-        if (
-            ! $user ||
-            ! $user->is_active ||
-            (
-                $user->role === 'kitchen_staff' &&
-                ! $user->employee?->is_active
-            )
-        ) {
+        if (! WorkspaceAccess::canAccess($request->user())) {
             Auth::logout();
 
             $request->session()->invalidate();
+
             $request->session()->regenerateToken();
 
             return redirect()

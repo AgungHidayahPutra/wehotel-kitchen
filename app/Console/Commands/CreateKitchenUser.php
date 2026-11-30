@@ -4,37 +4,39 @@ namespace App\Console\Commands;
 
 use App\Models\Employee;
 use App\Models\User;
+use App\Support\WorkspaceAccess;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CreateKitchenUser extends Command
 {
     protected $signature = 'kitchen:user-create';
 
     protected $description =
-        'Buat akun WE KITCHEN dengan password interaktif';
+        'Buat akun Admin, Resto Staff atau Kitchen Staff';
 
     public function handle(): int
     {
         $role = $this->choice(
-            'Role',
-            ['admin', 'kitchen_staff'],
-            'admin'
+            'Pilih role pengguna',
+            WorkspaceAccess::ROLES,
+            WorkspaceAccess::ADMIN
         );
 
         $name = trim(
             (string) $this->ask('Nama lengkap')
         );
 
-        $username = strtolower(
-            trim((string) $this->ask('Username'))
-        );
+        $username = strtolower(trim(
+            (string) $this->ask('Username')
+        ));
 
-        $email = strtolower(
-            trim((string) $this->ask('Email unik'))
-        );
+        $email = strtolower(trim(
+            (string) $this->ask('Email unik')
+        ));
 
         $password = (string) $this->secret(
             'Password (minimal 12 karakter)'
@@ -44,25 +46,48 @@ class CreateKitchenUser extends Command
             'Ulangi password'
         );
 
-        $data = compact(
-            'role',
-            'name',
-            'username',
-            'email',
-            'password'
-        ) + [
+        $data = [
+            'role' => $role,
+            'name' => $name,
+            'username' => $username,
+            'email' => $email,
+            'password' => $password,
             'password_confirmation' => $confirmation,
         ];
 
         $validator = Validator::make($data, [
             'role' => [
                 'required',
-                Rule::in(['admin', 'kitchen_staff']),
+                Rule::in(WorkspaceAccess::ROLES),
             ],
-            'name' => 'required|string|max:150',
-            'username' => 'required|alpha_dash:ascii|max:100|unique:users,username',
-            'email' => 'required|email|max:150|unique:users,email',
-            'password' => 'required|string|min:12|max:72|confirmed',
+
+            'name' => [
+                'required',
+                'string',
+                'max:150',
+            ],
+
+            'username' => [
+                'required',
+                'alpha_dash:ascii',
+                'max:100',
+                'unique:users,username',
+            ],
+
+            'email' => [
+                'required',
+                'email',
+                'max:150',
+                'unique:users,email',
+            ],
+
+            'password' => [
+                'required',
+                'string',
+                'min:12',
+                'max:72',
+                'confirmed',
+            ],
         ]);
 
         if ($validator->fails()) {
@@ -74,90 +99,105 @@ class CreateKitchenUser extends Command
         }
 
         if (strlen($password) > 72) {
-            $this->error('Password maksimal 72 byte.');
+            $this->error(
+                'Password maksimal 72 byte.'
+            );
 
             return self::FAILURE;
         }
 
-        $code = null;
+        $employeeCode = null;
 
-        if ($role === 'kitchen_staff') {
-            $code = strtoupper(
-                trim(
-                    (string) $this->ask(
-                        'Kode petugas (mis. EMP001)'
-                    )
+        if (WorkspaceAccess::requiresEmployee($role)) {
+            $employeeCode = strtoupper(trim(
+                (string) $this->ask(
+                    'Kode petugas (contoh: EMP002)'
                 )
+            ));
+
+            $employeeValidator = Validator::make(
+                ['code' => $employeeCode],
+                [
+                    'code' => 'required|alpha_dash:ascii|max:30',
+                ]
             );
 
-            $validation = Validator::make(
-                ['code' => $code],
-                ['code' => 'required|alpha_dash:ascii|max:30']
-            );
-
-            if ($validation->fails()) {
-                $this->error('Kode petugas tidak valid.');
-
-                return self::FAILURE;
-            }
-
-            $existing = Employee::where(
-                'employee_code',
-                $code
-            )->first();
-
-            if (
-                $existing &&
-                (
-                    ! $existing->is_active ||
-                    $existing->name !== $name
-                )
-            ) {
+            if ($employeeValidator->fails()) {
                 $this->error(
-                    'Kode telah digunakan petugas lain atau nonaktif.'
+                    'Kode petugas tidak valid.'
                 );
 
                 return self::FAILURE;
             }
         }
 
-        DB::transaction(function () use (
-            $role,
-            $name,
-            $username,
-            $email,
-            $password,
-            $code
-        ) {
-            $employeeId = null;
+        try {
+            DB::transaction(function () use (
+                $role,
+                $name,
+                $username,
+                $email,
+                $password,
+                $employeeCode
+            ) {
+                $employeeId = null;
 
-            if ($role === 'kitchen_staff') {
-                $employee = Employee::firstOrCreate(
-                    [
-                        'employee_code' => $code,
-                    ],
-                    [
-                        'name' => $name,
-                        'is_active' => true,
-                    ]
-                );
+                if (WorkspaceAccess::requiresEmployee($role)) {
+                    $employee = Employee::firstOrCreate(
+                        [
+                            'employee_code' => $employeeCode,
+                        ],
+                        [
+                            'name' => $name,
+                            'is_active' => true,
+                        ]
+                    );
 
-                $employeeId = $employee->id;
+                    if (
+                        ! $employee->is_active ||
+                        $employee->name !== $name
+                    ) {
+                        throw ValidationException::withMessages([
+                            'employee_code' => 'Kode digunakan petugas lain atau petugas nonaktif.',
+                        ]);
+                    }
+
+                    $employeeId = $employee->id;
+                }
+
+                User::create([
+                    'name' => $name,
+                    'username' => $username,
+                    'email' => $email,
+                    'password' => $password,
+                    'role' => $role,
+                    'employee_id' => $employeeId,
+                    'is_active' => true,
+                ]);
+            });
+        } catch (ValidationException $exception) {
+            foreach ($exception->errors() as $messages) {
+                foreach ($messages as $message) {
+                    $this->error($message);
+                }
             }
 
-            User::create([
-                'name' => $name,
-                'username' => $username,
-                'email' => $email,
-                'password' => $password,
-                'role' => $role,
-                'employee_id' => $employeeId,
-                'is_active' => true,
-            ]);
-        });
+            return self::FAILURE;
+        }
 
-        $this->info(
-            'Akun berhasil dibuat: '.$username
+        $this->newLine();
+
+        $this->info('Akun berhasil dibuat.');
+
+        $this->table(
+            ['Informasi', 'Value'],
+            [
+                ['Nama', $name],
+                ['Username', $username],
+                ['Email', $email],
+                ['Role', $role],
+                ['Kode petugas', $employeeCode ?? '-'],
+            ]
         );
 
         return self::SUCCESS;

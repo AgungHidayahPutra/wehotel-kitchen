@@ -1,0 +1,170 @@
+import {
+    LayoutDashboard,
+    CalendarClock,
+    ClipboardList,
+    Table2,
+    ChartNoAxesCombined,
+    Utensils,
+    Users,
+    ShieldCheck,
+    Settings,
+    FileUp,
+    ReceiptText,
+    MapPin,
+    Printer,
+    ChefHat,
+    House,
+    History,
+    UserRound,
+} from 'lucide-react';
+
+import type { LucideIcon } from 'lucide-react';
+
+export interface NavigationItem {
+    label: string;
+    icon: LucideIcon;
+    href?: string;
+}
+
+export interface NavigationGroup {
+    title: string;
+    items: NavigationItem[];
+}
+
+export const adminNavigation: NavigationGroup[] = [
+    {
+        title: 'WORKSPACE',
+        items: [
+            {
+                label: 'Dashboard',
+                icon: LayoutDashboard,
+                href: '/dashboard',
+            },
+            {
+                label: 'Seluruh CO',
+                icon: ReceiptText,
+            },
+            {
+                label: 'Sesi Pesanan',
+                icon: ClipboardList,
+            },
+            {
+                label: 'Data Pengeluaran',
+                icon: Table2,
+            },
+            {
+                label: 'Analisis & Laporan',
+                icon: ChartNoAxesCombined,
+            },
+        ],
+    },
+    {
+        title: 'MASTER DATA',
+        items: [
+            {
+                label: 'Manajemen Menu',
+                icon: Utensils,
+            },
+            {
+                label: 'Lokasi Pemesanan',
+                icon: MapPin,
+                href: '/admin/locations',
+            },
+            {
+                label: 'Manajemen Shift',
+                icon: CalendarClock,
+            },
+            {
+                label: 'Manajemen Petugas',
+                icon: Users,
+            },
+        ],
+    },
+    {
+        title: 'ADMINISTRASI',
+        items: [
+            {
+                label: 'Import Excel',
+                icon: FileUp,
+            },
+            {
+                label: 'Manajemen Printer',
+                icon: Printer,
+            },
+            {
+                label: 'Pengguna',
+                icon: ShieldCheck,
+            },
+            {
+                label: 'Pengaturan',
+                icon: Settings,
+            },
+            {
+                label: 'Fondasi Sistem',
+                icon: ShieldCheck,
+                href: '/admin/foundation',
+            },
+        ],
+    },
+];
+
+export const kitchenNavigation: NavigationGroup[] = [
+    {
+        title: 'KITCHEN OPERATIONS',
+        items: [
+            {
+                label: 'Dashboard',
+                icon: LayoutDashboard,
+                href: '/dashboard',
+            },
+            {
+                label: 'Kitchen Display',
+                icon: ChefHat,
+                href: '/kitchen/display',
+            },
+            {
+                label: 'Sesi Shift',
+                icon: CalendarClock,
+            },
+            {
+                label: 'Data Pengeluaran',
+                icon: Table2,
+            },
+            {
+                label: 'Riwayat Produksi',
+                icon: History,
+            },
+            {
+                label: 'Laporan Kitchen',
+                icon: ChartNoAxesCombined,
+            },
+        ],
+    },
+];
+
+export const restoNavigation = [
+    {
+        key: 'home',
+        label: 'Beranda',
+        icon: House,
+        href: '/dashboard',
+    },
+    {
+        key: 'orders',
+        label: 'Pesanan',
+        icon: ClipboardList,
+        href: '/resto/orders',
+    },
+    {
+        key: 'history',
+        label: 'Riwayat',
+        icon: History,
+        href: '/resto/history',
+    },
+    {
+        key: 'profile',
+        label: 'Profil',
+        icon: UserRound,
+        href: '/resto/profile',
+    },
+] as const;

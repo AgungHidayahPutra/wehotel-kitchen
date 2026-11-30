@@ -86,6 +86,46 @@ Status: PENDING
 - [ ] Shift master data
 - [ ] Historical shift schedules
 
+### Stage 3A — Location Master Data
+
+Status: IN PROGRESS
+
+- [ ] Create location_categories migration
+- [ ] Create order_locations migration
+- [ ] Create location models
+- [ ] Create initial category seeder
+- [ ] Admin location category management
+- [ ] Admin order location management
+- [ ] Unique location code validation
+- [ ] Search and status filtering
+- [ ] Pagination
+- [ ] Active and inactive status
+- [ ] Category dependency protection
+- [ ] Responsive master data interface
+- [ ] Add and edit modal
+- [ ] Toast notifications
+- [ ] Resto location grid
+- [ ] Resto category filtering
+- [ ] Resto location search
+- [ ] Role-based authorization
+- [ ] Automated testing
+- [ ] TypeScript checking
+- [ ] Production build
+- [ ] Manual desktop testing
+- [ ] Manual mobile testing
+
+Deployment initialization:
+
+php artisan migrate --force
+php artisan db:seed --class=LocationCategorySeeder --force
+
+Important:
+
+- Do not seed fictional hotel locations.
+- Do not permanently delete historical locations.
+- Only active locations are shown to Resto Staff.
+- Order creation is scheduled for Stage 4.
+
 ## Stage 4 — Restaurant Ordering
 
 Status: PENDING

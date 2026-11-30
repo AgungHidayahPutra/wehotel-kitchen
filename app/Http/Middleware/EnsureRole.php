@@ -14,7 +14,11 @@ class EnsureRole
         string ...$roles
     ): Response {
         abort_unless(
-            in_array($request->user()?->role, $roles, true),
+            in_array(
+                $request->user()?->role,
+                $roles,
+                true
+            ),
             403
         );
 

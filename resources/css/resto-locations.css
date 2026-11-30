@@ -1,0 +1,170 @@
+/* =====================================================
+   WE KITCHEN — Restaurant Location Grid
+   ===================================================== */
+
+.resto-location-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.resto-location-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.resto-location-heading p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.resto-location-mark {
+    color: #b38c4d;
+    flex-shrink: 0;
+}
+
+.resto-location-search {
+    width: 100%;
+    min-width: 0;
+}
+
+.resto-category-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 2px;
+    scrollbar-width: none;
+}
+
+.resto-category-filters button {
+    min-height: 38px;
+    padding: 9px 16px;
+    background: white;
+    color: #64748b;
+    border: 1px solid #e1e6ec;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.resto-category-filters button.active {
+    background: #14263d;
+    border-color: #14263d;
+    color: white;
+}
+
+.resto-location-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.resto-location-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 145px;
+    padding: 15px 10px;
+    border: 1px solid #e3e8ee;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.resto-location-card:hover {
+    border-color: #d5b785;
+    box-shadow: 0 4px 15px rgb(20 38 61 / 5%);
+}
+
+.resto-location-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: #f3ebdc;
+    color: #96723a;
+    border-radius: 13px;
+}
+
+.resto-location-card strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 20px;
+    font-weight: 700;
+    color: #14263d;
+    letter-spacing: -0.035em;
+}
+
+.resto-location-card > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.resto-location-card small {
+    padding: 4px 8px;
+    background: #f2f4f7;
+    border-radius: 6px;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.resto-location-note {
+    color: #8795a6;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.resto-category-filters button:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 2px;
+}
+
+@media (min-width: 480px) {
+    .resto-location-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1150px) {
+    .resto-location-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .resto-location-card {
+        min-height: 160px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .resto-location-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resto-location-card,
+    .resto-category-filters button {
+        transition: none;
+    }
+}

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\WorkspaceAccess;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -31,7 +32,9 @@ class LoginController extends Controller
         ]);
 
         $credentials = [
-            'username' => strtolower(trim($data['username'])),
+            'username' => strtolower(
+                trim($data['username'])
+            ),
             'password' => $data['password'],
             'is_active' => true,
         ];
@@ -47,13 +50,11 @@ class LoginController extends Controller
 
         $user = $request->user();
 
-        if (
-            $user->role === 'kitchen_staff' &&
-            ! $user->employee?->is_active
-        ) {
+        if (! WorkspaceAccess::canAccess($user)) {
             Auth::logout();
 
             $request->session()->invalidate();
+
             $request->session()->regenerateToken();
 
             throw ValidationException::withMessages([
@@ -67,9 +68,9 @@ class LoginController extends Controller
             'last_login_at' => now(),
         ])->save();
 
-        return redirect()->intended(
-            route('dashboard')
-        );
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('dashboard');
     }
 
     public function destroy(Request $request)
@@ -77,6 +78,7 @@ class LoginController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
         return redirect()->route('login');

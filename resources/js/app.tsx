@@ -1,4 +1,8 @@
 import '../css/app.css';
+import '../css/workspace.css';
+import '../css/resto-responsive.css';
+import '../css/master-data.css';
+import '../css/resto-locations.css';
 
 import { createRoot } from 'react-dom/client';
 

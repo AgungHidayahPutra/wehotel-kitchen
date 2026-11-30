@@ -1,0 +1,1001 @@
+/* =========================================================
+   WE KITCHEN — Modern Workspace
+   ========================================================= */
+
+:root {
+    --workspace-navy: #14263d;
+    --workspace-gold: #d5b785;
+    --workspace-gold-dark: #96723a;
+    --workspace-bg: #f5f6f8;
+    --workspace-text: #172638;
+    --workspace-muted: #64748b;
+    --workspace-line: #e4e8ee;
+    --workspace-radius: 16px;
+    --workspace-shadow: 0 4px 18px rgb(20 38 61 / 4%);
+}
+
+/* =========================================================
+   1. Motion
+   ========================================================= */
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes login-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: page-enter 220ms ease-out both;
+}
+
+.icon-btn,
+.nav-item,
+.primary,
+.gold-action,
+.resto-main-action,
+.resto-nav-item,
+.metric-card,
+.resto-logout {
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+button:not(:disabled):active,
+.gold-action:active,
+.resto-main-action:active {
+    transform: scale(0.98);
+}
+
+/* =========================================================
+   2. Desktop shell
+   ========================================================= */
+
+.modern-shell {
+    min-height: 100vh;
+    background: var(--workspace-bg);
+    transition: grid-template-columns 240ms ease;
+}
+
+.modern-shell .sidebar {
+    background: linear-gradient(165deg, #182d46 0%, #14263d 50%, #102034 100%);
+
+    height: 100dvh;
+    padding: 22px 14px;
+    overflow: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #40536b transparent;
+}
+
+.modern-shell .sidebar > .brand {
+    margin-bottom: 22px;
+    flex-shrink: 0;
+}
+
+.modern-shell .brand-logo {
+    width: 88px;
+    border-radius: 11px;
+}
+
+.modern-shell .brand strong {
+    font-size: 13px;
+    white-space: nowrap;
+    letter-spacing: 0.045em;
+}
+
+.modern-shell .brand small {
+    font-size: 8px;
+    letter-spacing: 0.11em;
+}
+
+.modern-shell .sidebar nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #40536b transparent;
+    padding-right: 2px;
+}
+
+.modern-shell .nav-label {
+    margin: 22px 11px 9px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #a4b3c5;
+}
+
+.modern-shell .nav-item {
+    position: relative;
+    padding: 12px 11px;
+    margin: 3px 0;
+    min-height: 43px;
+    border-radius: 10px;
+    gap: 11px;
+    font-size: 12px;
+}
+
+.modern-shell .nav-item.selected {
+    background: var(--workspace-gold);
+    color: var(--workspace-navy);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.modern-shell .nav-item:not(.pending):not(.selected):hover {
+    color: white;
+    background: rgb(255 255 255 / 8%);
+}
+
+.modern-shell .nav-item.pending {
+    opacity: 0.5;
+}
+
+.modern-shell .side-foot {
+    flex-shrink: 0;
+    margin-top: 12px;
+    padding: 16px 10px 4px;
+    border-top: 1px solid rgb(255 255 255 / 9%);
+}
+
+.modern-shell .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 70px;
+    background: rgb(255 255 255 / 96%);
+    border-bottom: 1px solid var(--workspace-line);
+    backdrop-filter: blur(12px);
+}
+
+.modern-shell .content {
+    max-width: 1600px;
+    padding: 30px;
+}
+
+.modern-shell .page-title {
+    margin-bottom: 23px;
+}
+
+.modern-shell .page-title h1 {
+    font-size: clamp(25px, 3vw, 32px);
+    letter-spacing: -0.045em;
+}
+
+.modern-shell .avatar {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #e8dbc5;
+    background: #f4ecde;
+    color: #8b682f;
+}
+
+.modern-shell.collapsed .brand-logo {
+    width: 48px;
+}
+
+.modern-shell.collapsed .sidebar nav {
+    padding-right: 0;
+}
+
+/* =========================================================
+   3. Workspace hero
+   ========================================================= */
+
+.workspace-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 210px;
+    padding: 29px 32px;
+    border-radius: 20px;
+    overflow: hidden;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 95% 110%,
+            rgb(213 183 133 / 18%),
+            transparent 48%
+        ),
+        linear-gradient(115deg, #14263d, #223d58);
+
+    box-shadow: 0 12px 28px rgb(20 38 61 / 10%);
+}
+
+.workspace-hero::after {
+    content: "";
+    position: absolute;
+    right: -75px;
+    bottom: -150px;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgb(213 183 133 / 15%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.hero-eyebrow {
+    display: block;
+    color: var(--workspace-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+}
+
+.workspace-hero h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+}
+
+.workspace-hero p {
+    color: #c3cfdd;
+    line-height: 1.65;
+    font-size: 13px;
+    max-width: 470px;
+    margin-top: 12px;
+}
+
+.hero-mark {
+    position: absolute;
+    right: 35px;
+    bottom: 16px;
+    color: var(--workspace-gold);
+    opacity: 0.13;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.gold-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 10px 16px;
+    margin-top: 21px;
+    border-radius: 10px;
+    background: var(--workspace-gold);
+    color: var(--workspace-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gold-action:hover {
+    background: #e3c99c;
+    box-shadow: 0 6px 15px rgb(0 0 0 / 10%);
+}
+
+/* =========================================================
+   4. Dashboard and metric cards
+   ========================================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 14px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-heading > span {
+    color: var(--workspace-muted);
+    font-size: 12px;
+}
+
+.modern-shell .panel,
+.resto-shell .panel {
+    border: 1px solid var(--workspace-line);
+    border-radius: var(--workspace-radius);
+    box-shadow: var(--workspace-shadow);
+}
+
+.modern-shell .stats {
+    gap: 16px;
+}
+
+.modern-shell .metric-card {
+    min-height: 157px;
+    padding: 21px;
+}
+
+.metric-card:hover {
+    border-color: #d5c5ac;
+    box-shadow: 0 8px 20px rgb(20 38 61 / 7%);
+    transform: translateY(-2px);
+}
+
+.metric-card .stat-icon {
+    background: #f5eee3;
+    color: var(--workspace-gold-dark);
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+}
+
+.metric-card strong {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.modern-dashboard-grid {
+    margin-top: 19px;
+    gap: 16px;
+}
+
+.modern-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 11px;
+    min-height: 235px;
+    padding: 24px 12px;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #f0f3f7;
+    color: #8594a6;
+    margin-bottom: 3px;
+}
+
+.modern-empty strong {
+    color: var(--workspace-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.modern-empty p,
+.panel .modern-empty p {
+    color: var(--workspace-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    max-width: 300px;
+    margin-top: 0;
+}
+
+.device-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.device-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--workspace-line);
+}
+
+.device-row:last-child {
+    border-bottom: 0;
+}
+
+.device-icon {
+    display: grid;
+    place-items: center;
+    background: #f1f4f8;
+    color: #61738a;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+}
+
+.device-row strong,
+.device-row small {
+    display: block;
+}
+
+.device-row strong {
+    color: var(--workspace-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.device-row small {
+    color: var(--workspace-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.device-dot {
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: #a1adba;
+}
+
+/* =========================================================
+   5. Kitchen Display
+   ========================================================= */
+
+.kds-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.kds-empty-panel {
+    margin-top: 18px;
+}
+
+.kds-empty-panel .modern-empty {
+    min-height: 340px;
+}
+
+/* =========================================================
+   6. Resto mobile workspace
+   ========================================================= */
+
+.resto-shell {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    background: var(--workspace-bg);
+}
+
+.resto-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-height: 72px;
+    padding: 13px 20px;
+    padding-top: max(13px, env(safe-area-inset-top));
+
+    background: var(--workspace-navy);
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.resto-topbar .brand-logo {
+    width: 74px;
+    padding: 6px;
+    border-radius: 9px;
+}
+
+.resto-topbar .brand-logo img {
+    height: 28px;
+}
+
+.resto-topbar .brand {
+    gap: 10px;
+}
+
+.resto-topbar .brand strong {
+    font-size: 13px;
+}
+
+.resto-topbar .brand small {
+    font-size: 8px;
+}
+
+.resto-avatar {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: rgb(213 183 133 / 15%);
+    color: var(--workspace-gold);
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid rgb(213 183 133 / 25%);
+    flex-shrink: 0;
+}
+
+.resto-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 20px;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+}
+
+.resto-hero {
+    min-height: 150px;
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.resto-hero h2 {
+    font-size: 28px;
+}
+
+.resto-hero .hero-mark {
+    right: 15px;
+    bottom: -8px;
+}
+
+.resto-main-action {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 82px;
+
+    padding: 16px;
+    border: 1px solid #d5b785;
+    border-radius: 15px;
+
+    background: #f0e4d0;
+    color: var(--workspace-navy);
+    text-align: left;
+}
+
+.resto-main-action:hover {
+    background: #eddbbf;
+}
+
+.resto-main-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.resto-main-action > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.resto-main-action strong,
+.resto-main-action small {
+    display: block;
+}
+
+.resto-main-action strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.resto-main-action small {
+    color: #725e3e;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.action-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: var(--workspace-navy);
+    color: var(--workspace-gold);
+    border-radius: 13px;
+}
+
+.resto-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.resto-summary .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+}
+
+.resto-summary svg {
+    color: var(--workspace-gold-dark);
+}
+
+.resto-summary span {
+    color: var(--workspace-muted);
+    font-size: 12px;
+}
+
+.resto-summary strong {
+    font-size: 29px;
+    line-height: 1;
+}
+
+.resto-location-panel .modern-empty {
+    min-height: 205px;
+}
+
+/* =========================================================
+   7. Bottom navigation
+   ========================================================= */
+
+.resto-bottom-nav {
+    position: fixed;
+    z-index: 30;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: min(100%, 760px);
+
+    padding: 9px 10px;
+    padding-bottom: calc(9px + env(safe-area-inset-bottom));
+
+    border-top: 1px solid var(--workspace-line);
+    background: rgb(255 255 255 / 98%);
+    box-shadow: 0 -5px 30px rgb(20 38 61 / 5%);
+    backdrop-filter: blur(12px);
+}
+
+.resto-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+
+    color: #78879a;
+    font-size: 10px;
+    font-weight: 550;
+    border-radius: 12px;
+}
+
+.resto-nav-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 30px;
+    border-radius: 10px;
+}
+
+.resto-nav-item.active {
+    color: #89662f;
+    font-weight: 700;
+}
+
+.resto-nav-item.active .resto-nav-icon {
+    background: #f1e7d6;
+}
+
+.resto-nav-item:hover {
+    background: #f6f7f9;
+}
+
+/* =========================================================
+   8. Mobile page and profile
+   ========================================================= */
+
+.mobile-page-heading {
+    margin: 5px 0 8px;
+}
+
+.mobile-page-heading h1 {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.mobile-page-heading p {
+    margin-top: 8px;
+    color: var(--workspace-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.resto-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 20px;
+}
+
+.large-avatar {
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    margin-bottom: 8px;
+
+    border-radius: 50%;
+    background: #f2e7d5;
+    color: #89662f;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.resto-profile > span {
+    color: var(--workspace-muted);
+    font-size: 13px;
+}
+
+.profile-details {
+    width: 100%;
+    margin-top: 19px;
+}
+
+.profile-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px 0;
+    border-top: 1px solid var(--workspace-line);
+    font-size: 12px;
+}
+
+.profile-details span {
+    color: var(--workspace-muted);
+}
+
+.profile-details strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.resto-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 49px;
+
+    border: 1px solid #edd5d5;
+    border-radius: 12px;
+    color: #ad3434;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.resto-logout:hover {
+    background: #fff3f3;
+}
+
+/* =========================================================
+   9. Login refinement
+   ========================================================= */
+
+.login-layout {
+    min-height: 100dvh;
+}
+
+.login-brand {
+    background:
+        radial-gradient(
+            circle at 90% 100%,
+            rgb(213 183 133 / 13%),
+            transparent 46%
+        ),
+        linear-gradient(145deg, #14263d, #1d354f);
+}
+
+.login-intro {
+    animation: login-enter 350ms ease-out both;
+}
+
+.login-form {
+    animation: login-enter 300ms ease-out both;
+}
+
+.login-form input {
+    min-height: 49px;
+    border-radius: 11px;
+    background: #fbfcfd;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.login-form input:focus {
+    background: white;
+}
+
+.login-form .primary {
+    min-height: 50px;
+    border-radius: 11px;
+    box-shadow: 0 6px 16px rgb(20 38 61 / 12%);
+}
+
+/* =========================================================
+   10. Responsive
+   ========================================================= */
+
+@media (min-width: 900px) {
+    .resto-shell {
+        border-left: 1px solid var(--workspace-line);
+        border-right: 1px solid var(--workspace-line);
+    }
+}
+
+@media (max-width: 1100px) {
+    .modern-shell .content {
+        padding: 23px;
+    }
+
+    .modern-shell .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 899px) {
+    .modern-shell .sidebar {
+        z-index: 25;
+        height: 100dvh;
+    }
+
+    .modern-shell .scrim {
+        z-index: 24;
+    }
+
+    .modern-shell.collapsed .brand-logo {
+        width: 88px;
+    }
+
+    .modern-shell.collapsed .sidebar {
+        padding: 22px 14px;
+    }
+
+    .modern-shell .content {
+        padding: 18px;
+    }
+
+    .modern-shell .topbar {
+        min-height: 65px;
+    }
+
+    .workspace-hero {
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .hero-mark {
+        right: 12px;
+        bottom: 10px;
+        opacity: 0.09;
+    }
+
+    .resto-hero {
+        min-height: 145px;
+    }
+
+    .kds-summary {
+        gap: 9px;
+    }
+
+    .kds-summary .metric-card {
+        padding: 13px;
+        min-height: 125px;
+    }
+
+    .kds-summary .stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .kds-summary .stat span {
+        font-size: 11px;
+    }
+
+    .login-intro h1 br {
+        display: revert;
+    }
+
+    .login-brand {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resto-content {
+        padding: 15px;
+        padding-bottom: calc(110px + env(safe-area-inset-bottom));
+    }
+
+    .resto-topbar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .resto-hero {
+        padding: 21px;
+    }
+
+    .resto-hero h2 {
+        font-size: 25px;
+    }
+
+    .modern-shell .metric-card {
+        min-height: 140px;
+        padding: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .modern-shell .stats {
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   11. Accessibility — Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-enter,
+    .login-intro,
+    .login-form {
+        animation: none !important;
+    }
+
+    .modern-shell,
+    .modern-shell .sidebar,
+    .icon-btn,
+    .nav-item,
+    .primary,
+    .gold-action,
+    .resto-main-action,
+    .resto-nav-item,
+    .metric-card,
+    .resto-logout {
+        transition: none !important;
+    }
+
+    .metric-card:hover,
+    button:active,
+    .gold-action:active,
+    .resto-main-action:active {
+        transform: none !important;
+    }
+}

@@ -1,0 +1,423 @@
+/* =========================================================
+   WE KITCHEN — Responsive Restaurant Workspace
+   ========================================================= */
+
+/* =========================================================
+   1. Shared profile
+   ========================================================= */
+
+.resto-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.resto-profile-meta {
+    display: none;
+    text-align: right;
+}
+
+.resto-profile-meta strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.resto-profile-meta small {
+    display: block;
+    margin-top: 3px;
+    color: #aebdce;
+    font-size: 11px;
+}
+
+.resto-nav-heading,
+.resto-nav-footer {
+    display: none;
+}
+
+.resto-profile-link:focus-visible,
+.resto-nav-item:focus-visible,
+.resto-main-action:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   2. Desktop workspace
+   ========================================================= */
+
+@media (min-width: 900px) {
+    .resto-shell {
+        display: grid;
+
+        grid-template-columns: 230px minmax(0, 1fr);
+
+        grid-template-rows: 72px minmax(0, 1fr);
+
+        grid-template-areas:
+            "header header"
+            "navigation content";
+
+        width: 100%;
+        max-width: none;
+        min-height: 100dvh;
+
+        margin: 0;
+        border: 0;
+
+        background: #f5f6f8;
+    }
+
+    /* Desktop header */
+
+    .resto-topbar {
+        grid-area: header;
+
+        position: sticky;
+        top: 0;
+        z-index: 30;
+
+        width: 100%;
+        height: 72px;
+
+        padding: 12px 28px;
+
+        background: linear-gradient(110deg, #14263d, #1e354e);
+
+        box-shadow: 0 3px 12px rgb(20 38 61 / 8%);
+    }
+
+    .resto-topbar .brand {
+        gap: 13px;
+    }
+
+    .resto-topbar .brand-logo {
+        width: 88px;
+    }
+
+    .resto-topbar .brand-logo img {
+        height: 34px;
+    }
+
+    .resto-topbar .brand strong {
+        font-size: 14px;
+    }
+
+    .resto-profile-meta {
+        display: block;
+    }
+
+    .resto-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Desktop sidebar */
+
+    .resto-bottom-nav {
+        grid-area: navigation;
+
+        position: sticky;
+        top: 72px;
+        bottom: auto;
+        left: auto;
+
+        transform: none;
+
+        display: flex;
+        flex-direction: column;
+        align-self: start;
+
+        width: 100%;
+        height: calc(100dvh - 72px);
+
+        gap: 5px;
+
+        padding: 25px 14px 18px;
+
+        border: 0;
+        border-right: 1px solid #e4e8ee;
+
+        background: #ffffff;
+        box-shadow: none;
+        backdrop-filter: none;
+
+        overflow-y: auto;
+    }
+
+    .resto-nav-heading {
+        display: block;
+
+        padding: 0 12px;
+        margin-bottom: 15px;
+
+        color: #8795a6;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+    }
+
+    .resto-nav-item {
+        flex-direction: row;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        gap: 12px;
+        min-height: 48px;
+
+        padding: 10px 13px;
+
+        border-radius: 10px;
+
+        font-size: 13px;
+        font-weight: 550;
+        color: #64748b;
+
+        transition:
+            color 180ms ease,
+            background-color 180ms ease,
+            transform 180ms ease;
+    }
+
+    .resto-nav-icon {
+        width: 25px;
+        height: 25px;
+        flex-shrink: 0;
+
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .resto-nav-item.active {
+        color: #89662f;
+        background: #f1e7d6;
+        font-weight: 700;
+    }
+
+    .resto-nav-item.active .resto-nav-icon {
+        background: transparent;
+    }
+
+    .resto-nav-item:not(.active):hover {
+        color: #14263d;
+        background: #f4f6f8;
+        transform: translateX(2px);
+    }
+
+    .resto-nav-footer {
+        display: block;
+
+        margin-top: auto;
+
+        padding: 20px 12px 6px;
+
+        border-top: 1px solid #e4e8ee;
+    }
+
+    .resto-nav-footer strong {
+        display: block;
+
+        color: #14263d;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+    }
+
+    .resto-nav-footer small {
+        display: block;
+
+        color: #8795a6;
+        font-size: 10px;
+
+        margin-top: 6px;
+    }
+
+    /* Full-width desktop content */
+
+    .resto-content {
+        grid-area: content;
+
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+
+        padding: 28px;
+
+        gap: 20px;
+    }
+
+    /* Desktop homepage grid */
+
+    .resto-content--home {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        align-content: start;
+        align-items: stretch;
+
+        gap: 20px;
+    }
+
+    .resto-content--home > .resto-hero {
+        grid-column: 1 / -1;
+    }
+
+    .resto-content--home > .resto-main-action {
+        grid-column: 1;
+
+        min-height: 125px;
+
+        padding: 23px;
+    }
+
+    .resto-content--home > .resto-summary {
+        grid-column: 2;
+
+        align-self: stretch;
+    }
+
+    .resto-content--home > .resto-location-panel {
+        grid-column: 1 / -1;
+    }
+
+    /* Hero */
+
+    .resto-hero {
+        min-height: 185px;
+        padding: 30px 35px;
+        border-radius: 20px;
+    }
+
+    .resto-hero h2 {
+        font-size: 34px;
+    }
+
+    .resto-hero p {
+        font-size: 14px;
+    }
+
+    .resto-hero .hero-mark {
+        width: 170px;
+        height: 170px;
+
+        right: 38px;
+        bottom: -8px;
+
+        opacity: 0.12;
+    }
+
+    /* Main action */
+
+    .resto-main-action strong {
+        font-size: 17px;
+    }
+
+    .resto-main-action small {
+        font-size: 12px;
+    }
+
+    .resto-main-action .action-icon {
+        width: 55px;
+        height: 55px;
+
+        border-radius: 15px;
+    }
+
+    /* Summary */
+
+    .resto-summary {
+        gap: 16px;
+    }
+
+    .resto-summary .panel {
+        min-height: 125px;
+
+        padding: 18px 20px;
+    }
+
+    .resto-summary strong {
+        font-size: 32px;
+    }
+
+    .resto-location-panel {
+        padding: 24px;
+    }
+
+    .resto-location-panel .modern-empty {
+        min-height: 230px;
+    }
+
+    /* Profile desktop */
+
+    .resto-content--profile > .resto-profile,
+    .resto-content--profile > .resto-logout {
+        width: 100%;
+        max-width: 760px;
+    }
+}
+
+/* =========================================================
+   3. Small desktop / tablet landscape
+   ========================================================= */
+
+@media (min-width: 900px) and (max-width: 1150px) {
+    .resto-shell {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .resto-content {
+        padding: 20px;
+    }
+
+    .resto-content--home {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resto-content--home > .resto-summary,
+    .resto-content--home > .resto-main-action {
+        grid-column: 1 / -1;
+    }
+
+    .resto-content--home > .resto-main-action {
+        min-height: 90px;
+    }
+}
+
+/* =========================================================
+   4. Mobile workspace
+   ========================================================= */
+
+@media (max-width: 899px) {
+    .resto-profile-meta,
+    .resto-nav-heading,
+    .resto-nav-footer {
+        display: none;
+    }
+
+    .resto-content {
+        min-width: 0;
+    }
+
+    .resto-nav-item {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* =========================================================
+   5. Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .resto-nav-item {
+        transition: none !important;
+    }
+
+    .resto-nav-item:hover {
+        transform: none !important;
+    }
+}
