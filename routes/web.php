@@ -53,6 +53,9 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->name('admin.')
         ->middleware('role:admin')
         ->group(function () {
+
+            require __DIR__.'/admin-menu.php';
+
             Route::get('/foundation', function () {
                 return Inertia::render('Admin/Foundation');
             })->name('foundation');

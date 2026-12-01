@@ -57,6 +57,10 @@ function SidebarNavigation({
                             (
                                 item.href === '/admin/locations' &&
                                 currentPath === '/admin/location-categories'
+                            ) ||
+                            (
+                                item.href === '/admin/menu-master/items' &&
+                                currentPath.startsWith('/admin/menu-master/')
                             );
 
                         return item.href ? (

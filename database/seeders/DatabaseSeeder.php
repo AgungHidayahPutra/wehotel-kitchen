@@ -8,7 +8,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun dibuat melalui kitchen:user-create.
-        // Tidak ada password bawaan.
+        $this->call([
+            LocationCategorySeeder::class,
+            PreparationStationSeeder::class,
+        ]);
     }
 }

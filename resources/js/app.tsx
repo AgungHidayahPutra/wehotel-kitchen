@@ -3,6 +3,7 @@ import '../css/workspace.css';
 import '../css/resto-responsive.css';
 import '../css/master-data.css';
 import '../css/resto-locations.css';
+import '../css/master-menu.css';
 
 import { createRoot } from 'react-dom/client';
 

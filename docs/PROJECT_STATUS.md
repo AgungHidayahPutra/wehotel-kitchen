@@ -126,6 +126,47 @@ Important:
 - Only active locations are shown to Resto Staff.
 - Order creation is scheduled for Stage 4.
 
+### Stage 3B — Menu Management
+
+Status: IN PROGRESS
+
+- [x] Preparation station migration
+- [x] Menu category migration
+- [x] Menu group migration
+- [x] Menu item migration
+- [x] Menu alias migration
+- [x] Initial preparation station seeder
+- [ ] Menu models
+- [ ] Menu master service
+- [ ] Menu controller
+- [ ] Admin menu management
+- [ ] Category management
+- [ ] Group management
+- [ ] Preparation station management
+- [ ] Alias search
+- [ ] Favorite menu
+- [ ] Menu availability
+- [ ] Dependency validation
+- [ ] Responsive interface
+- [ ] Role authorization
+- [ ] Automated testing
+- [ ] TypeScript checking
+- [ ] Production build
+- [ ] Manual verification
+- [ ] Excel menu import
+
+Business rules:
+
+- No prices or financial transactions.
+- Menu type is independent of preparation routing.
+- Menu groups are optional.
+- Historical menus must not be permanently deleted.
+- KITCHEN and RESTO station codes are immutable.
+- Resto receives all order items.
+- Kitchen receives items routed to KITCHEN.
+- Menu master writes must use the shared service.
+- Future orders must preserve menu and routing snapshots.
+
 ## Stage 4 — Restaurant Ordering
 
 Status: PENDING

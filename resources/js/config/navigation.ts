@@ -64,6 +64,7 @@ export const adminNavigation: NavigationGroup[] = [
             {
                 label: 'Manajemen Menu',
                 icon: Utensils,
+                href: '/admin/menu-master/items',
             },
             {
                 label: 'Lokasi Pemesanan',
