@@ -1,0 +1,252 @@
+/* =====================================================
+   WE KITCHEN — User Management
+   ===================================================== */
+
+.account-summary-grid {
+    margin-top: 20px;
+}
+
+/* Dialog */
+
+.account-dialog {
+    width: min(680px, calc(100% - 30px));
+    max-height: min(88dvh, 850px);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.account-dialog .location-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+}
+
+.account-dialog .location-dialog-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: #fff;
+}
+
+.account-dialog fieldset {
+    border: 0;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Password */
+
+.account-password-field {
+    position: relative;
+    min-width: 0;
+}
+
+.account-password-field input {
+    padding-right: 46px;
+}
+
+.account-password-field button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    transform: translateY(-50%);
+
+    border-radius: 8px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.account-password-field button:hover {
+    background: #edf1f5;
+    color: #14263d;
+}
+
+/* Role labels */
+
+.account-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    color: #52647b;
+    background: #edf0f4;
+}
+
+.account-role.admin {
+    color: #89662f;
+    background: #f1e7d6;
+}
+
+.account-role.kitchen_staff {
+    color: #2f7953;
+    background: #e8f4ed;
+}
+
+.account-role.resto_staff {
+    color: #335b9c;
+    background: #eaf0fa;
+}
+
+/* Table */
+
+.account-table {
+    min-width: 970px;
+}
+
+.account-table .people-identity {
+    min-width: 210px;
+}
+
+.account-table .people-identity small {
+    overflow-wrap: anywhere;
+}
+
+.account-login-date {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.account-actions button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.account-self-label {
+    color: #96723a !important;
+    font-weight: 650;
+}
+
+/* Links and notices */
+
+.account-people-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px 20px;
+    margin-bottom: 20px;
+
+    border: 1px solid #e4e8ee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.account-people-link strong,
+.account-people-link small {
+    display: block;
+}
+
+.account-people-link strong {
+    font-size: 13px;
+    color: #14263d;
+}
+
+.account-people-link small {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.account-success,
+.account-warning,
+.account-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 14px 16px;
+
+    border-radius: 11px;
+    border: 1px solid transparent;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.account-success {
+    margin-bottom: 20px;
+    color: #2f7953;
+    background: #f0faf4;
+    border-color: #cfe5d8;
+}
+
+.account-warning {
+    color: #89662f;
+    background: #faf6ef;
+    border-color: #e8ddc8;
+}
+
+.account-error {
+    color: #a53c30;
+    background: #fff3f1;
+    border-color: #eed1cd;
+}
+
+.account-success svg,
+.account-warning svg {
+    flex-shrink: 0;
+}
+
+/* Accessibility */
+
+.account-password-field button:focus-visible,
+.account-actions button:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 2px;
+}
+
+.account-dialog select:disabled,
+.account-dialog input:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .account-people-link {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .account-dialog {
+        width: calc(100% - 20px);
+        max-height: 90dvh;
+    }
+
+    .account-dialog .location-dialog-header {
+        padding: 18px;
+    }
+
+    .account-dialog .location-dialog-footer {
+        padding: 13px 16px;
+    }
+
+    .account-dialog .location-form-body {
+        padding: 17px;
+    }
+}

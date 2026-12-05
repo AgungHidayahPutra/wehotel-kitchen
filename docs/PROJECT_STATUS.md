@@ -167,6 +167,146 @@ Business rules:
 - Menu master writes must use the shared service.
 - Future orders must preserve menu and routing snapshots.
 
+### Stage 3B.4 — Menu Excel Import
+
+Status: DEFERRED
+
+Reason:
+Menu import is an optional supporting feature.
+Manual menu management is already available.
+
+Priority:
+Complete restaurant ordering, thermal printing,
+kitchen display, shift operations and reporting first.
+
+This feature may be implemented later.
+
+### Stage 3C.3 — Account Security and Audit
+
+Status: IN PROGRESS
+
+- [ ] Account audit migration
+- [ ] Account audit model
+- [ ] Audit service
+- [ ] Shared session revocation service
+- [ ] User management audit integration
+- [ ] Self-password change
+- [ ] Current password verification
+- [ ] Password reuse prevention against current password
+- [ ] Password change rate limiting
+- [ ] Auth session middleware
+- [ ] Database session revocation
+- [ ] Admin audit history
+- [ ] Audit search and filters
+- [ ] Responsive security page
+- [ ] Three-role integration
+- [ ] 83 automated tests
+- [ ] TypeScript checking
+- [ ] Production build
+- [ ] Cross-browser manual verification
+
+Security rules:
+
+- Passwords must never be included in audit records.
+- Staff cannot access account audit history.
+- Users must verify their current password before
+  changing their own password.
+- Successful self-password changes require login again.
+- Database sessions are revoked after password reset.
+- Account audit records cannot be edited or deleted
+  through application routes.
+
+Pending production security:
+
+- Admin two-factor authentication.
+- MySQL concurrent account mutation testing.
+- In-flight request and session race testing.
+- Audit retention and backup policy.
+- HTTPS and secure production cookies.
+- Final security review.
+
+### Stage 3D.1 — Shift Database Foundation
+
+Status: IN PROGRESS
+
+- [ ] Shift master migration
+- [ ] Shift schedule version migration
+- [ ] Shift schedule window migration
+- [ ] Shift model
+- [ ] ShiftScheduleVersion model
+- [ ] ShiftScheduleWindow model
+- [ ] Shift seeder
+- [ ] DatabaseSeeder integration
+- [ ] Database migration verification
+- [ ] Shift foundation tests
+- [ ] Full regression testing
+
+Architecture:
+
+- Work shifts and reporting shifts are separate concepts.
+- Reporting shifts must cover the operational day.
+- Additional work shifts may overlap reporting shifts.
+- Operational dates support overnight shifts.
+- Schedule changes use versioned configurations.
+- Historical shift names and codes are preserved.
+- Resto staff do not require shifts.
+- Employees without login accounts may be scheduled.
+- No actual hotel working hours are seeded.
+
+Pending Stage 3D.2:
+
+- Shift master management service
+- Schedule draft management
+- Schedule publication validation
+- Published configuration protection
+- Reporting coverage validation
+- Automatic reporting shift resolution
+- Operational date resolution
+- Admin controller and routes
+
+### Stage 3D.2 — Shift Management Backend
+
+Status: IN PROGRESS
+
+- [ ] Shift clock service
+- [ ] Shift master management
+- [ ] Shift draft creation
+- [ ] Shift draft editing
+- [ ] Schedule publication
+- [ ] Published schedule protection
+- [ ] Reporting coverage validation
+- [ ] Reporting overlap prevention
+- [ ] Overnight shift resolution
+- [ ] Operational date resolution
+- [ ] Schedule version resolution
+- [ ] Historical shift identity preservation
+- [ ] Admin controller
+- [ ] Admin routes
+- [ ] 15 shift management tests
+- [ ] 106 full regression tests
+
+Business rules:
+
+- Reporting shifts must cover all 24 hours.
+- Reporting shifts cannot overlap.
+- Additional work shifts may overlap.
+- Draft schedules are excluded from resolution.
+- Published schedules cannot be edited.
+- Future schedules apply from their effective date.
+- Overnight records retain their operational date.
+- Historical shift names are preserved.
+- The operational day boundary remains fixed
+  after the first schedule publication.
+- Each shift window must fit within one
+  operational day.
+
+Pending:
+
+- Shift management UI.
+- Employee shift assignments.
+- Actual food output integration.
+- MySQL concurrent publication testing.
+
 ## Stage 4 — Restaurant Ordering
 
 Status: PENDING

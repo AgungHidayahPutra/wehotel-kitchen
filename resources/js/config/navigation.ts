@@ -16,6 +16,7 @@ import {
     House,
     History,
     UserRound,
+    KeyRound,
 } from 'lucide-react';
 
 import type { LucideIcon } from 'lucide-react';
@@ -74,10 +75,12 @@ export const adminNavigation: NavigationGroup[] = [
             {
                 label: 'Manajemen Shift',
                 icon: CalendarClock,
+                href: '/admin/shifts',
             },
             {
                 label: 'Manajemen Petugas',
                 icon: Users,
+                href: '/admin/people/employees',
             },
         ],
     },
@@ -95,6 +98,12 @@ export const adminNavigation: NavigationGroup[] = [
             {
                 label: 'Pengguna',
                 icon: ShieldCheck,
+                href: '/admin/users',
+            },
+            {
+                label: 'Keamanan Akun',
+                icon: KeyRound,
+                href: '/account/security',
             },
             {
                 label: 'Pengaturan',
@@ -138,6 +147,11 @@ export const kitchenNavigation: NavigationGroup[] = [
             {
                 label: 'Laporan Kitchen',
                 icon: ChartNoAxesCombined,
+            },
+            {
+                label: 'Keamanan Akun',
+                icon: KeyRound,
+                href: '/account/security',
             },
         ],
     },

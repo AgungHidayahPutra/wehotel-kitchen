@@ -1,0 +1,206 @@
+/* =====================================================
+   WE KITCHEN — People Management
+   ===================================================== */
+
+/* Summary cards */
+
+.people-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.people-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 20px;
+
+    transition:
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.people-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgb(20 38 61 / 5%);
+}
+
+.people-summary-icon {
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 49px;
+
+    flex-shrink: 0;
+    border-radius: 14px;
+}
+
+.people-summary-icon.total {
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.people-summary-icon.active {
+    background: #e8f4ed;
+    color: #2f7953;
+}
+
+.people-summary-icon.inactive {
+    background: #edf0f4;
+    color: #64748b;
+}
+
+.people-summary-card > div:last-child {
+    min-width: 0;
+}
+
+.people-summary-card span {
+    display: block;
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.people-summary-card strong {
+    display: block;
+
+    color: #14263d;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+
+    margin-top: 4px;
+}
+
+/* Employee identity */
+
+.people-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.people-identity > div:last-child {
+    min-width: 0;
+}
+
+.people-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+    border-radius: 12px;
+
+    background: #f1e7d6;
+    color: #96723a;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.people-identity strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.people-identity small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Form information */
+
+.people-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+    border: 1px solid #e4e8ee;
+    border-radius: 10px;
+
+    background: #f6f8fa;
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.people-form-note svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #96723a;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .people-summary-card {
+        padding: 16px;
+        gap: 11px;
+    }
+
+    .people-summary-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 650px) {
+    .people-summary-grid {
+        gap: 8px;
+    }
+
+    .people-summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+
+        padding: 12px;
+    }
+
+    .people-summary-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .people-summary-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .people-summary-card span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .people-summary-card strong {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .people-summary-card {
+        transition: none;
+    }
+
+    .people-summary-card:hover {
+        transform: none;
+    }
+}

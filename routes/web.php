@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountSecurityController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Resto\WorkspaceController;
@@ -26,7 +27,11 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
-Route::middleware(['auth', 'active'])->group(function () {
+Route::middleware([
+    'auth',
+    'auth.session',
+    'active',
+])->group(function () {
     Route::post(
         '/logout',
         [LoginController::class, 'destroy']
@@ -43,6 +48,18 @@ Route::middleware(['auth', 'active'])->group(function () {
         };
     })->name('dashboard');
 
+    Route::get(
+        '/account/security',
+        [AccountSecurityController::class, 'show']
+    )->name('account.security');
+
+    Route::put(
+        '/account/security/password',
+        [AccountSecurityController::class, 'update']
+    )
+        ->middleware('throttle:5,1')
+        ->name('account.password.update');
+
     /*
     |--------------------------------------------------------------------------
     | Admin Workspace
@@ -55,6 +72,12 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->group(function () {
 
             require __DIR__.'/admin-menu.php';
+
+            require __DIR__.'/admin-people.php';
+
+            require __DIR__.'/admin-users.php';
+
+            require __DIR__.'/admin-shifts.php';
 
             Route::get('/foundation', function () {
                 return Inertia::render('Admin/Foundation');

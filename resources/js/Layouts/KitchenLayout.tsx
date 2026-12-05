@@ -61,6 +61,14 @@ function SidebarNavigation({
                             (
                                 item.href === '/admin/menu-master/items' &&
                                 currentPath.startsWith('/admin/menu-master/')
+                            ) ||
+                            (
+                                item.href === '/admin/people/employees' &&
+                                currentPath.startsWith('/admin/people/')
+                            ) ||
+                            (
+                                item.href === '/admin/users' &&
+                                currentPath.startsWith('/admin/users/')
                             );
 
                         return item.href ? (

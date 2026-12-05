@@ -4,6 +4,10 @@ import '../css/resto-responsive.css';
 import '../css/master-data.css';
 import '../css/resto-locations.css';
 import '../css/master-menu.css';
+import '../css/people-master.css';
+import '../css/user-management.css';
+import '../css/account-security.css';
+import '../css/shift-management.css';
 
 import { createRoot } from 'react-dom/client';
 

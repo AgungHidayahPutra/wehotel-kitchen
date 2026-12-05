@@ -45,6 +45,8 @@ export default function Workspace({
         <RestoLayout active={section}>
             <Head title={pageTitles[section]} />
 
+            {/* BERANDA RESTO */}
+
             {section === 'home' && (
                 <>
                     <section className="workspace-hero resto-hero">
@@ -118,6 +120,8 @@ export default function Workspace({
                 </>
             )}
 
+            {/* PESANAN AKTIF */}
+
             {section === 'orders' && (
                 <>
                     <div className="mobile-page-heading">
@@ -156,6 +160,8 @@ export default function Workspace({
                 </>
             )}
 
+            {/* RIWAYAT CAPTAIN ORDER */}
+
             {section === 'history' && (
                 <>
                     <div className="mobile-page-heading">
@@ -189,6 +195,8 @@ export default function Workspace({
                     </article>
                 </>
             )}
+
+            {/* PROFIL PENGGUNA */}
 
             {section === 'profile' && (
                 <>
@@ -244,6 +252,19 @@ export default function Workspace({
                             sebagai pembuat CO.
                         </div>
                     </article>
+
+                    {/* KEAMANAN AKUN */}
+
+                    <Link
+                        href="/account/security"
+                        className="master-button secondary security-link resto-security-link"
+                    >
+                        <ShieldCheck size={18} />
+
+                        Keamanan Akun
+                    </Link>
+
+                    {/* LOGOUT */}
 
                     <Link
                         href="/logout"
