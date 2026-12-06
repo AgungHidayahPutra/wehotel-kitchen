@@ -13,9 +13,9 @@ import {
     History,
 } from 'lucide-react';
 
-import ShiftTimeline from './ShiftTimeline';
-
 import ShiftConfirmDialog from './ShiftConfirmDialog';
+
+import ShiftScheduleDetail from './ShiftScheduleDetail';
 
 import type {
     ShiftSchedule,
@@ -55,7 +55,8 @@ function getStatus(
 
     if (
         !current
-        || schedule.effective_from > current.operational_date
+        || schedule.effective_from
+        > current.operational_date
     ) {
         return {
             label: 'Akan berlaku',
@@ -73,17 +74,17 @@ export default function ShiftScheduleHistory({
     schedules,
     current,
 }: Props) {
-
-    const [pendingDelete, setPendingDelete] =
-        useState<ShiftSchedule | null>(null);
-
     const [selectedId, setSelectedId] =
         useState<number | null>(null);
 
     const [deleting, setDeleting] =
         useState<number | null>(null);
 
-    const [error, setError] = useState('');
+    const [pendingDelete, setPendingDelete] =
+        useState<ShiftSchedule | null>(null);
+
+    const [error, setError] =
+        useState('');
 
     const selected = schedules.data.find(
         schedule => schedule.id === selectedId,
@@ -128,7 +129,9 @@ export default function ShiftScheduleHistory({
                 preserveState: true,
 
                 onSuccess: () => {
-                    if (selectedId === schedule.id) {
+                    if (
+                        selectedId === schedule.id
+                    ) {
                         setSelectedId(null);
                     }
                 },
@@ -171,7 +174,10 @@ export default function ShiftScheduleHistory({
                 </div>
 
                 {error && (
-                    <div className="account-error" role="alert">
+                    <div
+                        className="account-error"
+                        role="alert"
+                    >
                         {error}
                     </div>
                 )}
@@ -190,77 +196,92 @@ export default function ShiftScheduleHistory({
                             </thead>
 
                             <tbody>
-                                {schedules.data.map(schedule => {
-                                    const status = getStatus(
-                                        schedule,
-                                        current,
-                                    );
+                                {schedules.data.map(
+                                    schedule => {
+                                        const status =
+                                            getStatus(
+                                                schedule,
+                                                current,
+                                            );
 
-                                    return (
-                                        <tr key={schedule.id}>
-                                            <td>
-                                                <strong>
-                                                    {schedule.name}
-                                                </strong>
+                                        return (
+                                            <tr key={schedule.id}>
+                                                <td>
+                                                    <strong>
+                                                        {schedule.name}
+                                                    </strong>
 
-                                                <small className="menu-cell-subtitle">
-                                                    Konfigurasi #{schedule.id}
-                                                </small>
-                                            </td>
+                                                    <small className="menu-cell-subtitle">
+                                                        Konfigurasi #{schedule.id}
+                                                    </small>
+                                                </td>
 
-                                            <td>
-                                                {formatDate(
-                                                    schedule.effective_from,
-                                                )}
-                                            </td>
+                                                <td>
+                                                    {formatDate(
+                                                        schedule.effective_from,
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {schedule.windows.length}
-                                                {' shift'}
-                                            </td>
+                                                <td>
+                                                    {schedule.windows.length}
+                                                    {' shift'}
+                                                </td>
 
-                                            <td>
-                                                <span className={`master-status ${status.style}`}>
-                                                    <i />
-
-                                                    {status.label}
-                                                </span>
-                                            </td>
-
-                                            <td>
-                                                <div className="shift-table-actions">
-                                                    <button
-                                                        type="button"
-                                                        className="master-edit"
-                                                        onClick={() =>
-                                                            setSelectedId(schedule.id)
-                                                        }
+                                                <td>
+                                                    <span
+                                                        className={`master-status ${status.style}`}
                                                     >
-                                                        <Eye size={15} />
-                                                        Lihat
-                                                    </button>
+                                                        <i />
 
-                                                    {!schedule.published_at && (
+                                                        {status.label}
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <div className="shift-table-actions">
                                                         <button
                                                             type="button"
-                                                            className="master-edit shift-delete-action"
-                                                            disabled={deleting !== null}
+                                                            className="master-edit"
+                                                            disabled={
+                                                                deleting !== null
+                                                            }
                                                             onClick={() =>
-                                                                removeDraft(schedule)
+                                                                setSelectedId(
+                                                                    schedule.id,
+                                                                )
                                                             }
                                                         >
-                                                            <Trash2 size={15} />
+                                                            <Eye size={15} />
 
-                                                            {deleting === schedule.id
-                                                                ? 'Menghapus...'
-                                                                : 'Hapus'}
+                                                            Lihat
                                                         </button>
-                                                    )}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+
+                                                        {!schedule.published_at && (
+                                                            <button
+                                                                type="button"
+                                                                className="master-edit shift-delete-action"
+                                                                disabled={
+                                                                    deleting !== null
+                                                                }
+                                                                onClick={() =>
+                                                                    removeDraft(
+                                                                        schedule,
+                                                                    )
+                                                                }
+                                                            >
+                                                                <Trash2 size={15} />
+
+                                                                {deleting === schedule.id
+                                                                    ? 'Menghapus...'
+                                                                    : 'Hapus'}
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    },
+                                )}
                             </tbody>
                         </table>
                     </div>
@@ -298,6 +319,9 @@ export default function ShiftScheduleHistory({
                                 preserveScroll
                                 className="master-page-button"
                                 aria-label="Halaman sebelumnya"
+                                onClick={() =>
+                                    setSelectedId(null)
+                                }
                             >
                                 <ChevronLeft size={18} />
                             </Link>
@@ -325,6 +349,9 @@ export default function ShiftScheduleHistory({
                                 preserveScroll
                                 className="master-page-button"
                                 aria-label="Halaman berikutnya"
+                                onClick={() =>
+                                    setSelectedId(null)
+                                }
                             >
                                 <ChevronRight size={18} />
                             </Link>
@@ -342,8 +369,18 @@ export default function ShiftScheduleHistory({
                 </div>
             </article>
 
-            {selected && (
-                <ShiftTimeline schedule={selected} />
+            {selected && !pendingDelete && (
+                <ShiftScheduleDetail
+                    key={selected.id}
+                    schedule={selected}
+                    status={getStatus(
+                        selected,
+                        current,
+                    )}
+                    onClose={() =>
+                        setSelectedId(null)
+                    }
+                />
             )}
 
             {pendingDelete && (
@@ -355,7 +392,9 @@ export default function ShiftScheduleHistory({
                     }
                     confirmLabel="Hapus Draft"
                     variant="danger"
-                    onClose={() => setPendingDelete(null)}
+                    onClose={() =>
+                        setPendingDelete(null)
+                    }
                     onConfirm={executeDeleteDraft}
                 />
             )}

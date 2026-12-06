@@ -1254,3 +1254,328 @@
         font-size: 15px;
     }
 }
+
+/* =====================================================
+   WE KITCHEN — Shift Schedule Detail
+   ===================================================== */
+
+.shift-detail-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.shift-detail-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    min-width: 0;
+
+    background: #f5f7f9;
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+}
+
+.shift-detail-info > svg {
+    flex-shrink: 0;
+    color: #96723a;
+    margin-top: 2px;
+}
+
+.shift-detail-info > div {
+    min-width: 0;
+}
+
+.shift-detail-info small {
+    display: block;
+    margin-bottom: 6px;
+
+    font-size: 11px;
+    color: #64748b;
+}
+
+.shift-detail-info strong {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: #14263d;
+
+    overflow-wrap: anywhere;
+}
+
+/* Detail sections */
+
+.shift-detail-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding-top: 6px;
+}
+
+.shift-detail-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #14263d;
+}
+
+.shift-detail-heading p {
+    margin-top: 5px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #64748b;
+}
+
+/* Shift list */
+
+.shift-detail-list {
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.shift-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e8ecf1;
+}
+
+.shift-detail-row:last-child {
+    border-bottom: 0;
+}
+
+.shift-detail-row-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.shift-detail-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.shift-detail-identity strong,
+.shift-detail-identity small,
+.shift-detail-hours strong,
+.shift-detail-hours small {
+    display: block;
+}
+
+.shift-detail-identity strong {
+    color: #14263d;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.shift-detail-identity small {
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+}
+
+.shift-detail-type {
+    display: inline-flex;
+
+    margin-top: 7px;
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.shift-detail-type.main {
+    background: #f1e7d6;
+    color: #89662f;
+}
+
+.shift-detail-type.additional {
+    background: #e8f3ec;
+    color: #2f7953;
+}
+
+.shift-detail-hours {
+    flex-shrink: 0;
+
+    text-align: right;
+}
+
+.shift-detail-hours strong {
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #14263d;
+}
+
+.shift-detail-hours small {
+    margin-top: 6px;
+
+    font-size: 11px;
+
+    color: #64748b;
+}
+
+/* Embedded timeline */
+
+.shift-detail-timeline {
+    min-width: 0;
+
+    padding: 16px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+.shift-detail-timeline > .shift-timeline-panel {
+    padding: 0;
+
+    min-width: 0;
+
+    border: 0;
+    box-shadow: none;
+
+    background: transparent;
+}
+
+.shift-detail-timeline .shift-section-heading,
+.shift-detail-timeline .shift-day-start {
+    display: none;
+}
+
+.shift-detail-timeline .shift-timeline {
+    min-width: 520px;
+}
+
+.shift-detail-timeline .shift-timeline-scroll {
+    padding-top: 5px;
+}
+
+.shift-detail-timeline .shift-timeline-legend {
+    margin-block: 16px;
+}
+
+/* Notes */
+
+.shift-detail-notes {
+    padding: 14px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+
+    background: #f5f7f9;
+
+    color: #52647b;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.shift-detail-readonly {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    background: #f5f7f9;
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.shift-detail-readonly svg {
+    flex-shrink: 0;
+    color: #96723a;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .shift-detail-summary {
+        gap: 8px;
+    }
+
+    .shift-detail-info {
+        flex-direction: column;
+
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .shift-detail-info strong {
+        font-size: 12px;
+    }
+
+    .shift-detail-row {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .shift-detail-row-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .shift-detail-hours strong {
+        font-size: 12px;
+    }
+
+    .shift-detail-timeline {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .shift-detail-row {
+        flex-wrap: wrap;
+    }
+
+    .shift-detail-hours {
+        width: 100%;
+        padding-left: 44px;
+        text-align: left;
+    }
+}

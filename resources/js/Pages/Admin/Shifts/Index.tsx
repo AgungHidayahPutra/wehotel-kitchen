@@ -13,17 +13,25 @@ import {
     CircleCheck,
     Clock3,
     RefreshCw,
+    Users,
 } from 'lucide-react';
 
 import KitchenLayout from '@/Layouts/KitchenLayout';
 
-import ShiftSettingsPanel from '@/Components/Shifts/ShiftSettingsPanel';
+import ShiftSettingsPanel
+    from '@/Components/Shifts/ShiftSettingsPanel';
 
-import ShiftScheduleHistory from '@/Components/Shifts/ShiftScheduleHistory';
+import ShiftScheduleHistory
+    from '@/Components/Shifts/ShiftScheduleHistory';
 
-import ShiftSimulator from '@/Components/Shifts/ShiftSimulator';
+import ShiftSimulator
+    from '@/Components/Shifts/ShiftSimulator';
 
-import ShiftTimeline from '@/Components/Shifts/ShiftTimeline';
+import ShiftTimeline
+    from '@/Components/Shifts/ShiftTimeline';
+
+import KitchenRosterPanel
+    from '@/Components/Rosters/KitchenRosterPanel';
 
 import type {
     ShiftSettingsPageProps,
@@ -35,6 +43,7 @@ import {
 
 type Tab =
     | 'settings'
+    | 'roster'
     | 'history'
     | 'simulation';
 
@@ -43,6 +52,12 @@ const tabs = [
         id: 'settings',
         label: 'Pengaturan Shift',
         icon: Settings2,
+    },
+
+    {
+        id: 'roster',
+        label: 'Jadwal Petugas',
+        icon: Users,
     },
 
     {
@@ -64,6 +79,9 @@ export default function Index(
     const [tab, setTab] =
         useState<Tab>('settings');
 
+    const [rosterVisited, setRosterVisited] =
+        useState(false);
+
     const {
         shifts,
         schedules,
@@ -75,23 +93,39 @@ export default function Index(
         success,
     } = props;
 
+    function changeTab(nextTab: Tab) {
+        if (nextTab === 'roster') {
+            setRosterVisited(true);
+        }
+
+        setTab(nextTab);
+    }
+
     const cards = [
         {
             label: 'Total Master Shift',
+
             value: shifts.length,
+
             icon: Clock3,
+
             variant: 'total',
         },
 
         {
             label: 'Shift dalam Jadwal Berlaku',
-            value: current_schedule?.windows.length ?? 0,
+
+            value:
+                current_schedule?.windows.length ?? 0,
+
             icon: CircleCheck,
+
             variant: 'active',
         },
 
         {
             label: 'Shift Laporan Saat Dimuat',
+
             value:
                 current_reporting_shift?.shift_name
                 ?? '—',
@@ -105,7 +139,7 @@ export default function Index(
     return (
         <KitchenLayout
             title="Manajemen Shift"
-            subtitle="Kelola jam kerja dan pengaturan shift Kitchen."
+            subtitle="Kelola jam kerja dan jadwal petugas Kitchen."
         >
             <Head title="Manajemen Shift" />
 
@@ -123,7 +157,8 @@ export default function Index(
                         <h2>Manajemen Shift</h2>
 
                         <p>
-                            Pengaturan jam kerja Kitchen
+                            Pengaturan jam kerja dan
+                            penjadwalan petugas Kitchen
                             dalam satu halaman.
                         </p>
                     </div>
@@ -134,6 +169,7 @@ export default function Index(
                         onClick={() => router.reload()}
                     >
                         <RefreshCw size={18} />
+
                         Perbarui
                     </button>
                 </section>
@@ -147,12 +183,16 @@ export default function Index(
                                 key={card.label}
                                 className="panel people-summary-card"
                             >
-                                <div className={`people-summary-icon ${card.variant}`}>
+                                <div
+                                    className={`people-summary-icon ${card.variant}`}
+                                >
                                     <Icon size={23} />
                                 </div>
 
                                 <div>
-                                    <span>{card.label}</span>
+                                    <span>
+                                        {card.label}
+                                    </span>
 
                                     <strong>
                                         {card.value}
@@ -167,13 +207,17 @@ export default function Index(
                     <div>
                         <strong>
                             {current_reporting_shift
-                                ? `Tanggal operasional: ${formatDate(current_reporting_shift.operational_date)}`
+                                ? `Tanggal operasional: ${formatDate(
+                                    current_reporting_shift.operational_date,
+                                )}`
                                 : 'Belum ada jadwal yang berlaku'}
                         </strong>
 
                         <small>
                             Data dimuat pada{' '}
+
                             {server_now.replace('T', ' ')}
+
                             {' WIB'}
                         </small>
                     </div>
@@ -202,11 +246,15 @@ export default function Index(
                                 key={item.id}
                                 type="button"
                                 className={`master-tab ${tab === item.id
-                                    ? 'active'
-                                    : ''
+                                        ? 'active'
+                                        : ''
                                     }`}
-                                aria-pressed={tab === item.id}
-                                onClick={() => setTab(item.id)}
+                                aria-pressed={
+                                    tab === item.id
+                                }
+                                onClick={() =>
+                                    changeTab(item.id)
+                                }
                             >
                                 <Icon size={17} />
 
@@ -216,18 +264,39 @@ export default function Index(
                     })}
                 </nav>
 
+                {/* Pengaturan Shift */}
+
                 <div hidden={tab !== 'settings'}>
                     <ShiftSettingsPanel
                         key={`${master_signature}:${latest_published_schedule?.id ?? 0}`}
+
                         shifts={shifts}
-                        master_signature={master_signature}
+
+                        master_signature={
+                            master_signature
+                        }
+
                         latest_published_schedule={
                             latest_published_schedule
                         }
-                        current_schedule={current_schedule}
+
+                        current_schedule={
+                            current_schedule
+                        }
+
                         server_now={server_now}
                     />
                 </div>
+
+                {/* Jadwal Petugas Kitchen */}
+
+                {rosterVisited && (
+                    <div hidden={tab !== 'roster'}>
+                        <KitchenRosterPanel />
+                    </div>
+                )}
+
+                {/* Riwayat Jadwal */}
 
                 {tab === 'history' && (
                     <div className="shift-schedule-content">
@@ -240,17 +309,24 @@ export default function Index(
                                 </div>
 
                                 <ShiftTimeline
-                                    schedule={current_schedule}
+                                    schedule={
+                                        current_schedule
+                                    }
                                 />
                             </>
                         )}
 
                         <ShiftScheduleHistory
                             schedules={schedules}
-                            current={current_reporting_shift}
+
+                            current={
+                                current_reporting_shift
+                            }
                         />
                     </div>
                 )}
+
+                {/* Simulasi Shift */}
 
                 {tab === 'simulation' && (
                     <ShiftSimulator

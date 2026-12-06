@@ -8,6 +8,7 @@ import '../css/people-master.css';
 import '../css/user-management.css';
 import '../css/account-security.css';
 import '../css/shift-management.css';
+import '../css/kitchen-roster.css';
 
 import { createRoot } from 'react-dom/client';
 

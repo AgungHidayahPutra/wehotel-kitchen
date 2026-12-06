@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\KitchenRosterController;
 use App\Http\Controllers\Admin\ShiftManagementController;
 use App\Http\Controllers\Admin\ShiftSettingsController;
 use Illuminate\Support\Facades\Route;
@@ -60,5 +61,16 @@ Route::prefix('shifts')
             Route::delete('/schedules/{id}', 'destroyDraft')
                 ->whereNumber('id')
                 ->name('schedules.destroy');
+        });
+
+        Route::controller(
+            KitchenRosterController::class
+        )->group(function () {
+
+            Route::get('/roster/data', 'data')
+                ->name('roster.data');
+
+            Route::put('/roster', 'update')
+                ->name('roster.update');
         });
     });

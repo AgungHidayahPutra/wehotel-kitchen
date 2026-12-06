@@ -20,12 +20,13 @@ interface ShiftDialogProps {
     title: string;
     description: string;
     children: ReactNode;
-    processing: boolean;
-    submitLabel: string;
+    processing?: boolean;
+    submitLabel?: string;
     wide?: boolean;
+    readOnly?: boolean;
     variant?: 'default' | 'danger';
     onClose: () => void;
-    onSubmit: (
+    onSubmit?: (
         event: FormEvent<HTMLFormElement>
     ) => void;
 }
@@ -34,9 +35,10 @@ export default function ShiftDialog({
     title,
     description,
     children,
-    processing,
-    submitLabel,
+    processing = false,
+    submitLabel = 'Simpan',
     wide = false,
+    readOnly = false,
     variant = 'default',
     onClose,
     onSubmit,
@@ -60,11 +62,6 @@ export default function ShiftDialog({
         const previousScrollbarGutter =
             root.style.scrollbarGutter;
 
-        /*
-         * Lock viewport scrolling without changing
-         * body overflow or sticky sidebar positioning.
-         */
-
         root.style.scrollbarGutter = 'stable';
 
         root.style.overflow = 'hidden';
@@ -86,6 +83,20 @@ export default function ShiftDialog({
         };
     }, []);
 
+    function handleSubmit(
+        event: FormEvent<HTMLFormElement>,
+    ) {
+        event.preventDefault();
+
+        if (
+            !readOnly
+            && !processing
+            && onSubmit
+        ) {
+            onSubmit(event);
+        }
+    }
+
     return (
         <dialog
             ref={ref}
@@ -100,7 +111,7 @@ export default function ShiftDialog({
                 }
             }}
         >
-            <form onSubmit={onSubmit}>
+            <form onSubmit={handleSubmit}>
                 <header className="shift-dialog-header">
                     <div>
                         <span className="eyebrow">
@@ -135,38 +146,53 @@ export default function ShiftDialog({
                 </div>
 
                 <footer className="shift-dialog-footer">
-                    <button
-                        type="button"
-                        className="master-button secondary"
-                        onClick={onClose}
-                        disabled={processing}
-                    >
-                        Batal
-                    </button>
+                    {readOnly ? (
+                        <button
+                            type="button"
+                            className="master-button"
+                            onClick={onClose}
+                        >
+                            <X size={18} />
+                            Tutup
+                        </button>
+                    ) : (
+                        <>
+                            <button
+                                type="button"
+                                className="master-button secondary"
+                                onClick={onClose}
+                                disabled={processing}
+                            >
+                                Batal
+                            </button>
 
-                    <button
-                        type="submit"
-                        className={`master-button ${variant === 'danger'
-                                ? 'shift-danger-button'
-                                : ''
-                            }`}
-                        disabled={processing}
-                    >
-                        {processing ? (
-                            <LoaderCircle
-                                size={18}
-                                className="master-spinner"
-                            />
-                        ) : variant === 'danger' ? (
-                            <Trash2 size={18} />
-                        ) : (
-                            <Save size={18} />
-                        )}
+                            <button
+                                type="submit"
+                                className={`master-button ${variant === 'danger'
+                                        ? 'shift-danger-button'
+                                        : ''
+                                    }`}
+                                disabled={
+                                    processing || !onSubmit
+                                }
+                            >
+                                {processing ? (
+                                    <LoaderCircle
+                                        size={18}
+                                        className="master-spinner"
+                                    />
+                                ) : variant === 'danger' ? (
+                                    <Trash2 size={18} />
+                                ) : (
+                                    <Save size={18} />
+                                )}
 
-                        {processing
-                            ? 'Memproses...'
-                            : submitLabel}
-                    </button>
+                                {processing
+                                    ? 'Memproses...'
+                                    : submitLabel}
+                            </button>
+                        </>
+                    )}
                 </footer>
             </form>
         </dialog>
