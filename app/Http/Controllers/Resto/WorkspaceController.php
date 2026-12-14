@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Resto;
 
 use App\Http\Controllers\Controller;
 use App\Models\OrderLocation;
+use App\Services\Orders\HistoryStaffOptions;
 use Inertia\Inertia;
 
 class WorkspaceController extends Controller
@@ -32,6 +33,17 @@ class WorkspaceController extends Controller
     {
         $locations = [];
 
+        $historyStaff = [
+            'session_openers' => [],
+            'co_writers' => [],
+        ];
+
+        /*
+        |--------------------------------------------------------------------------
+        | Active Locations
+        |--------------------------------------------------------------------------
+        */
+
         if (in_array($section, ['home', 'orders'], true)) {
             $locations = OrderLocation::query()
                 ->where('is_active', true)
@@ -48,9 +60,41 @@ class WorkspaceController extends Controller
                 ]);
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | History Locations & Staff
+        |--------------------------------------------------------------------------
+        */
+
+        elseif ($section === 'history') {
+            $locations = OrderLocation::query()
+                ->with('category:id,code,name')
+                ->orderBy('code')
+                ->get([
+                    'id',
+                    'location_category_id',
+                    'code',
+                    'name',
+                    'is_active',
+                ]);
+
+            $historyStaff = app(
+                HistoryStaffOptions::class
+            )->options();
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Render Workspace
+        |--------------------------------------------------------------------------
+        */
+
         return Inertia::render('Resto/Workspace', [
             'section' => $section,
+
             'locations' => $locations,
+
+            'historyStaff' => $historyStaff,
         ]);
     }
 }

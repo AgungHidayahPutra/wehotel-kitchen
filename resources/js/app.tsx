@@ -9,6 +9,11 @@ import '../css/user-management.css';
 import '../css/account-security.css';
 import '../css/shift-management.css';
 import '../css/kitchen-roster.css';
+import '../css/resto-orders.css';
+import '../css/resto-menu.css';
+import '../css/resto-cart.css';
+import '../css/resto-checkout.css';
+import '../css/resto-session-detail.css';
 
 import { createRoot } from 'react-dom/client';
 

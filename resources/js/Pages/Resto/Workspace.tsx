@@ -1,10 +1,15 @@
 import { Head, Link } from '@inertiajs/react';
 
+import OrderSessionWorkspace
+    from '@/Components/Resto/Orders/OrderSessionWorkspace';
+
+import RestoHistoryWorkspace
+    from '@/Components/Resto/History/RestoHistoryWorkspace';
+
 import {
     Plus,
     MapPin,
     ReceiptText,
-    History,
     LogOut,
     ArrowRight,
     Utensils,
@@ -23,21 +28,33 @@ import { useAuthenticatedUser } from '@/Hooks/useAuth';
 
 import type { RestoLocation } from '@/types/location';
 
+import type {
+    HistoryStaffOptions,
+} from '@/types/resto-history';
+
 interface WorkspaceProps {
     section: RestoSection;
+
     locations?: RestoLocation[];
+
+    historyStaff?: HistoryStaffOptions;
 }
 
 const pageTitles: Record<RestoSection, string> = {
     home: 'Beranda Resto',
     orders: 'Pesanan Aktif',
-    history: 'Riwayat CO',
+    history: 'Riwayat Pesanan',
     profile: 'Profil Saya',
 };
 
 export default function Workspace({
     section,
     locations = [],
+
+    historyStaff = {
+        session_openers: [],
+        co_writers: [],
+    },
 }: WorkspaceProps) {
     const user = useAuthenticatedUser();
 
@@ -123,77 +140,23 @@ export default function Workspace({
             {/* PESANAN AKTIF */}
 
             {section === 'orders' && (
-                <>
-                    <div className="mobile-page-heading">
-                        <div className="eyebrow">
-                            RESTAURANT OPERATIONS
-                        </div>
-
-                        <h1>Pesanan Aktif</h1>
-
-                        <p>
-                            Kelola CO dan pesanan tambahan.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        className="resto-main-action"
-                        disabled
-                    >
-                        <div className="action-icon">
-                            <Plus size={24} />
-                        </div>
-
-                        <div>
-                            <strong>Buat CO Baru</strong>
-
-                            <small>
-                                Modul pemesanan belum aktif
-                            </small>
-                        </div>
-                    </button>
-
-                    <LocationGrid
-                        locations={locations}
-                    />
-                </>
+                <OrderSessionWorkspace
+                    key={user.username}
+                    locations={locations}
+                    username={user.username}
+                />
             )}
 
-            {/* RIWAYAT CAPTAIN ORDER */}
+            {/* RIWAYAT SESI & CAPTAIN ORDER */}
 
             {section === 'history' && (
-                <>
-                    <div className="mobile-page-heading">
-                        <div className="eyebrow">
-                            ORDER MANAGEMENT
-                        </div>
+                <RestoHistoryWorkspace
+                    key={user.username}
 
-                        <h1>Riwayat CO</h1>
+                    locations={locations}
 
-                        <p>
-                            Lihat kembali pesanan
-                            yang telah dicatat.
-                        </p>
-                    </div>
-
-                    <article className="panel">
-                        <div className="modern-empty">
-                            <div className="empty-icon">
-                                <History size={30} />
-                            </div>
-
-                            <strong>
-                                Belum tersedia riwayat
-                            </strong>
-
-                            <p>
-                                Riwayat akan muncul setelah
-                                modul transaksi diaktifkan.
-                            </p>
-                        </div>
-                    </article>
-                </>
+                    historyStaff={historyStaff}
+                />
             )}
 
             {/* PROFIL PENGGUNA */}

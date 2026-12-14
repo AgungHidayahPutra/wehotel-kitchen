@@ -1,0 +1,2421 @@
+/* =====================================================
+   WE KITCHEN — Session Detail
+   ===================================================== */
+
+.session-detail-workspace {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Page Heading */
+
+.session-detail-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+}
+
+.session-detail-heading > .order-button {
+    display: inline-flex;
+
+    width: auto;
+
+    flex: 0 0 auto;
+
+    align-self: flex-start;
+}
+
+.session-detail-heading .mobile-page-heading {
+    margin: 0;
+}
+
+/* Session Identity */
+
+.session-detail-identity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+.session-detail-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.session-status-open {
+    background: #e6f2eb;
+    color: #2f7953;
+}
+
+.session-status-closed {
+    background: #edf1f5;
+    color: #64748b;
+}
+
+/* Main Session Actions */
+
+.session-detail-actions {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 14px;
+}
+
+.session-detail-workspace .session-action-button {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 14px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 86px;
+
+    margin: 0;
+    padding: 18px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 13px;
+
+    box-sizing: border-box;
+
+    background: #fff;
+    color: #14263d;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.session-detail-workspace .session-action-main {
+    border-color: #14263d;
+
+    background: #14263d;
+    color: #fff;
+}
+
+.session-action-main:not(:disabled):hover {
+    background: #26425f;
+}
+
+.session-action-refresh:not(:disabled):hover {
+    border-color: #b38c4d;
+
+    background: #faf8f3;
+}
+
+.session-action-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 11px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.session-action-main .session-action-icon {
+    background: rgb(213 183 133 / 13%);
+    color: #d5b785;
+}
+
+.session-action-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-action-copy strong {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.session-action-copy small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.session-action-main .session-action-copy small {
+    color: #cbd5e1;
+}
+
+.session-detail-workspace .session-action-button:disabled {
+    background: #edf1f5;
+    border-color: #e1e6ed;
+    color: #94a3b8;
+
+    cursor: not-allowed;
+}
+
+.session-action-button:disabled .session-action-copy small {
+    color: #94a3b8;
+}
+
+/* Captain Order List */
+
+.session-orders-panel {
+    min-width: 0;
+}
+
+.session-orders-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 14px;
+}
+
+.session-order-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 18px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 13px;
+
+    background: #fff;
+}
+
+.session-order-card:hover {
+    border-color: #cbb28b;
+
+    box-shadow: 0 4px 14px rgb(20 38 61 / 4%);
+}
+
+/* Captain Order Card Identity */
+
+.session-order-card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.session-order-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.session-order-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-order-identity h3 {
+    color: #14263d;
+
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.session-order-identity small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #64748b;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.session-order-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    color: #64748b;
+}
+
+.session-order-meta > span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Order Quantity Summary */
+
+.session-order-quantities {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.session-order-quantities > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    min-width: 0;
+    padding: 12px;
+
+    border-radius: 10px;
+
+    background: #f3f6f8;
+    color: #14263d;
+}
+
+.session-order-quantities svg {
+    color: #96723a;
+}
+
+.session-order-quantities span {
+    font-size: 10px;
+
+    color: #64748b;
+}
+
+.session-order-quantities strong {
+    font-size: 20px;
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* View Order Detail Button */
+
+.session-order-detail-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: auto;
+
+    padding: 10px 12px;
+
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+
+    background: #fff;
+    color: #52647b;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.session-order-detail-button:hover {
+    border-color: #b38c4d;
+
+    background: #faf5eb;
+    color: #89662f;
+}
+
+.session-detail-item-icon {
+    flex-shrink: 0;
+
+    color: #96723a;
+}
+
+.session-action-button:focus-visible,
+.session-order-detail-button:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 3px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1200px) {
+    .session-orders-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .session-detail-workspace {
+        gap: 16px;
+    }
+
+    .session-detail-actions {
+        gap: 10px;
+    }
+
+    .session-detail-workspace .session-action-button {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .session-action-icon {
+        flex-basis: auto;
+
+        width: 40px;
+        height: 40px;
+    }
+
+    .session-action-copy strong {
+        font-size: 13px;
+    }
+
+    .session-action-copy small {
+        font-size: 10px;
+    }
+
+    .session-orders-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .session-order-card {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .session-detail-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .session-detail-workspace .session-action-button {
+        flex-direction: row;
+
+        align-items: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .session-action-button {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Session Location Transfer
+   ===================================================== */
+
+/* Session Action Layout */
+
+.session-detail-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.session-action-transfer:not(:disabled):hover {
+    border-color: #b38c4d;
+
+    background: #faf8f3;
+}
+
+/* Location Transfer Summary */
+
+.transfer-route {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        24px
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.transfer-route-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 126px;
+
+    padding: 18px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    background: #f3f6f8;
+
+    text-align: center;
+}
+
+.transfer-route-card svg {
+    color: #96723a;
+}
+
+.transfer-route-card span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.transfer-route-card strong {
+    color: #14263d;
+
+    font-size: 23px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.transfer-route-card.destination {
+    background: #14263d;
+    border-color: #14263d;
+}
+
+.transfer-route-card.destination svg {
+    color: #d5b785;
+}
+
+.transfer-route-card.destination span {
+    color: #cbd5e1;
+}
+
+.transfer-route-card.destination strong {
+    color: #fff;
+}
+
+.transfer-route-arrow {
+    color: #96723a;
+}
+
+/* Location Selection Grid */
+
+.transfer-location-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+.transfer-location-grid .transfer-location-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 144px;
+
+    gap: 7px;
+
+    margin: 0;
+    padding: 14px 8px;
+
+    border: 1px solid #dce3eb;
+    border-radius: 11px;
+
+    background: #fff;
+    color: #14263d;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+.transfer-location-card > svg {
+    color: #96723a;
+}
+
+.transfer-location-card > strong {
+    font-size: 16px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.transfer-location-card > small {
+    color: #64748b;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.transfer-location-grid .transfer-location-card:hover:not(:disabled) {
+    border-color: #b38c4d;
+
+    background: #faf8f3;
+}
+
+.transfer-location-grid .transfer-location-card.selected {
+    border-color: #b38c4d;
+
+    background: #faf5eb;
+
+    box-shadow: inset 0 0 0 1px #b38c4d;
+}
+
+.transfer-location-grid .transfer-location-card:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.6;
+}
+
+.transfer-location-card:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 2px;
+}
+
+/* Location Activity */
+
+.transfer-location-occupied,
+.transfer-location-empty {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
+    padding: 4px 7px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 650;
+
+    line-height: 1.4;
+    text-align: center;
+}
+
+.transfer-location-occupied {
+    background: #e6f2eb;
+    color: #2f7953;
+}
+
+.transfer-location-empty {
+    background: #edf1f5;
+    color: #64748b;
+}
+
+.transfer-location-selected {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    margin-top: auto;
+
+    color: #96723a;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Transfer Confirmation */
+
+.transfer-confirmation {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    padding: 14px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    cursor: pointer;
+}
+
+.transfer-confirmation input {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 2px 0 0;
+
+    accent-color: #14263d;
+}
+
+.transfer-confirmation span {
+    color: #52647b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   Session Location History
+   ===================================================== */
+
+.session-history-panel {
+    min-width: 0;
+}
+
+.session-history-list {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.session-history-item {
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 0 0 24px;
+}
+
+.session-history-item:last-child {
+    padding-bottom: 0;
+}
+
+.session-history-item:not(:last-child)::before {
+    position: absolute;
+
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+
+    width: 2px;
+
+    background: #e1e6ed;
+
+    content: "";
+}
+
+.session-history-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.session-history-content {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 3px 0 0;
+}
+
+.session-history-content > strong {
+    display: block;
+
+    color: #14263d;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.session-history-route {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 10px;
+}
+
+.session-history-route span {
+    display: inline-flex;
+
+    padding: 6px 11px;
+
+    border-radius: 7px;
+
+    background: #edf1f5;
+    color: #14263d;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-history-route span:last-child {
+    background: #14263d;
+    color: #fff;
+}
+
+.session-history-route svg {
+    color: #94a3b8;
+}
+
+.session-history-content > small {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+.session-history-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 10px;
+
+    color: #64748b;
+}
+
+.session-history-meta > span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   Responsive Transfer Layout
+   ===================================================== */
+
+@media (max-width: 1000px) {
+    .session-detail-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-detail-actions .session-action-main {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .transfer-location-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .transfer-route-card {
+        min-height: 108px;
+
+        padding: 12px;
+    }
+
+    .transfer-route-card strong {
+        font-size: 20px;
+    }
+
+    .transfer-route {
+        gap: 8px;
+    }
+
+    .session-history-meta {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .transfer-location-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transfer-location-grid .transfer-location-card {
+        min-height: 130px;
+    }
+
+    .session-detail-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .transfer-location-card {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Session Order Summary
+   ===================================================== */
+
+.session-summary-panel {
+    min-width: 0;
+}
+
+/* Summary Statistics */
+
+.session-summary-stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 12px;
+}
+
+.session-summary-stats .session-summary-stat {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 158px;
+
+    margin: 0;
+    padding: 20px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    background: #f3f6f8;
+    color: #14263d;
+}
+
+.session-summary-stat > svg {
+    flex-shrink: 0;
+    color: #96723a;
+}
+
+.session-summary-stat > span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-summary-stat > strong {
+    display: block;
+
+    margin: 0;
+
+    font-size: 29px;
+    font-weight: 750;
+
+    line-height: 1.3;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.session-summary-stat > strong small {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.session-summary-stat > p {
+    margin: 0;
+    margin-top: auto;
+
+    color: #64748b;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.session-summary-stats .session-summary-stat.primary {
+    background: #14263d;
+    border-color: #14263d;
+    color: #fff;
+}
+
+.session-summary-stat.primary > svg {
+    color: #d5b785;
+}
+
+.session-summary-stat.primary > p {
+    color: #cbd5e1;
+}
+
+/* Menu Filters */
+
+.session-summary-filters {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.session-summary-filters > button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 10px;
+
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+
+    background: #fff;
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.session-summary-filters > button.selected {
+    background: #f1e7d6;
+
+    border-color: #d5b785;
+    color: #89662f;
+}
+
+.session-summary-filters > button:hover {
+    border-color: #b38c4d;
+}
+
+.session-summary-filters > button:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 2px;
+}
+
+.session-summary-count {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 20px 0 14px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+/* Summary Table */
+
+.session-summary-table-wrapper {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 11px;
+
+    overflow-x: auto;
+
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+}
+
+.session-summary-table {
+    width: 100%;
+    min-width: 580px;
+
+    border-collapse: collapse;
+
+    color: #14263d;
+
+    text-align: left;
+}
+
+.session-summary-table th {
+    padding: 15px 16px;
+
+    background: #f3f6f8;
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.session-summary-table td {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid #e1e6ed;
+
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+.session-summary-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.session-summary-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.session-summary-table .summary-number {
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.session-summary-table .summary-row-number {
+    width: 45px;
+
+    color: #64748b;
+}
+
+/* Menu Identity */
+
+.summary-menu-identity {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    min-width: 0;
+}
+
+.summary-menu-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 9px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.summary-menu-icon.beverage {
+    background: #e6f2eb;
+    color: #2f7953;
+}
+
+.summary-menu-identity strong {
+    display: block;
+
+    color: #14263d;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.summary-menu-identity small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+.summary-station {
+    display: inline-flex;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.summary-station.kitchen {
+    background: #f1e7d6;
+    color: #89662f;
+}
+
+.summary-station.resto {
+    background: #e6f2eb;
+    color: #2f7953;
+}
+
+.summary-quantity {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Footer Total */
+
+.session-summary-table tfoot td {
+    padding: 16px;
+
+    border: 0;
+
+    background: #14263d;
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* Information Note */
+
+.session-summary-note {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    margin-top: 18px;
+    padding: 15px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+
+    background: #f3f6f8;
+    color: #52647b;
+}
+
+.session-summary-note > svg {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+}
+
+.session-summary-note strong {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-summary-note p {
+    margin: 5px 0 0;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+    .session-summary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .session-summary-stats .session-summary-stat.primary {
+        grid-column: 1 / -1;
+    }
+
+    .session-summary-stats .session-summary-stat {
+        min-height: 140px;
+
+        padding: 15px;
+    }
+
+    .session-summary-stat > strong {
+        font-size: 25px;
+    }
+
+    .session-summary-filters {
+        gap: 6px;
+    }
+
+    .session-summary-filters > button {
+        gap: 5px;
+
+        padding: 8px 5px;
+
+        font-size: 10px;
+    }
+
+    .session-summary-filters > button svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .session-summary-table td,
+    .session-summary-table th {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .session-summary-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Guest Identity
+   ===================================================== */
+
+/* Session Actions */
+
+.session-detail-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.session-detail-actions .session-action-main {
+    grid-column: auto;
+}
+
+.session-action-edit:not(:disabled):hover {
+    border-color: #b38c4d;
+
+    background: #faf8f3;
+}
+
+/* Current Guest Information */
+
+.guest-edit-current {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    background: #f3f6f8;
+}
+
+.guest-edit-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 12px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.guest-edit-current > div:last-child {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.guest-edit-current span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+.guest-edit-current strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #14263d;
+
+    font-size: 18px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.guest-edit-current small {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+/* Guest Name Field */
+
+.guest-edit-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.guest-edit-field > label {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: #14263d;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.guest-edit-field > label small {
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.guest-edit-field > input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #f8fafc;
+    color: #14263d;
+
+    font-size: 14px;
+}
+
+.guest-edit-field > input:focus {
+    border-color: #b38c4d;
+
+    box-shadow: 0 0 0 3px rgba(179, 140, 77, 0.12);
+}
+
+.guest-edit-field > input:disabled {
+    background: #edf1f5;
+
+    cursor: not-allowed;
+}
+
+.guest-edit-hint {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+.guest-edit-hint small {
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+/* Guest Identity History */
+
+.guest-history-change {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        20px
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 10px;
+
+    max-width: 620px;
+
+    margin-top: 12px;
+}
+
+.guest-history-change > div {
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 9px;
+
+    background: #f3f6f8;
+}
+
+.guest-history-change > div:last-child {
+    background: #faf5eb;
+
+    border-color: #e5d3b4;
+}
+
+.guest-history-change small {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+.guest-history-change strong {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #14263d;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.guest-history-change > svg {
+    color: #96723a;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+    .session-detail-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guest-edit-current {
+        padding: 14px;
+    }
+
+    .guest-edit-current strong {
+        font-size: 16px;
+    }
+
+    .guest-history-change {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 8px;
+    }
+
+    .guest-history-change > svg {
+        justify-self: center;
+
+        transform: rotate(90deg);
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Empty Session Cancellation
+   ===================================================== */
+
+/* Cancellation Panel */
+
+.session-cancel-panel {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px;
+
+    border: 1px solid #ead2d2;
+    border-radius: 14px;
+
+    background: #fff;
+}
+
+.session-cancel-panel-content {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.session-cancel-panel-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 48px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    background: #fbeaea;
+    color: #b42318;
+}
+
+.session-cancel-panel-copy {
+    min-width: 0;
+}
+
+.session-cancel-panel-copy > span {
+    color: #b42318;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.session-cancel-panel-copy h3 {
+    margin: 5px 0;
+
+    color: #14263d;
+
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.session-cancel-panel-copy p {
+    max-width: 520px;
+
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Cancellation Button */
+
+.session-cancel-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    min-height: 43px;
+
+    padding: 10px 15px;
+
+    border: 1px solid #dfb0b0;
+    border-radius: 9px;
+
+    background: #fff;
+    color: #b42318;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.session-cancel-button:not(:disabled):hover {
+    background: #fdf1f1;
+
+    border-color: #b42318;
+}
+
+.session-cancel-button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+/* Dialog Warning */
+
+.session-cancel-warning {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #efd0d0;
+    border-radius: 12px;
+
+    background: #fff5f5;
+}
+
+.session-cancel-warning-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    border-radius: 10px;
+
+    background: #fbe1e1;
+    color: #b42318;
+}
+
+.session-cancel-warning strong {
+    color: #9f2720;
+
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.session-cancel-warning p {
+    margin: 6px 0 0;
+
+    color: #8a5656;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Session Information */
+
+.session-cancel-summary {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 18px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+
+    background: #f5f7f9;
+}
+
+.session-cancel-guest {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #e1e6ed;
+}
+
+.session-cancel-guest-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 50px;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 12px;
+
+    background: #f1e7d6;
+    color: #96723a;
+}
+
+.session-cancel-guest > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-cancel-guest small,
+.session-cancel-guest span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+.session-cancel-guest strong {
+    display: block;
+
+    margin: 4px 0;
+
+    color: #14263d;
+
+    font-size: 17px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.session-cancel-summary-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.session-cancel-summary-row > span {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.session-cancel-summary-row > span svg {
+    flex-shrink: 0;
+
+    color: #96723a;
+}
+
+.session-cancel-summary-row > strong {
+    color: #14263d;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+/* Confirmation Checkbox */
+
+.session-cancel-checkbox {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+
+    background: #fff;
+
+    cursor: pointer;
+}
+
+.session-cancel-checkbox input {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin-top: 2px;
+
+    accent-color: #b42318;
+}
+
+.session-cancel-checkbox span {
+    color: #475569;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Confirmation Button */
+
+.checkout-button.session-cancel-confirm {
+    border: 1px solid #b42318;
+
+    background: #b42318;
+    color: #fff;
+}
+
+.checkout-button.session-cancel-confirm:not(:disabled):hover {
+    border-color: #912018;
+
+    background: #912018;
+}
+
+.checkout-button.session-cancel-confirm:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+/* Cancellation History */
+
+.session-history-icon.session-history-icon-cancelled {
+    background: #fbeaea;
+    color: #b42318;
+}
+
+.session-history-cancelled {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin-top: 8px;
+
+    padding: 12px;
+
+    border: 1px solid #efd0d0;
+    border-radius: 9px;
+
+    background: #fff5f5;
+}
+
+.session-history-cancelled strong {
+    color: #b42318;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-history-cancelled small {
+    color: #8a5656;
+
+    font-size: 11px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 600px) {
+    .session-cancel-panel {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 16px;
+
+        padding: 16px;
+    }
+
+    .session-cancel-panel-icon {
+        flex-basis: 42px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .session-cancel-button {
+        width: 100%;
+    }
+
+    .session-cancel-warning {
+        padding: 13px;
+    }
+
+    .session-cancel-summary {
+        padding: 14px;
+    }
+
+    .session-cancel-summary-row > strong {
+        max-width: 60%;
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Pending Order Protection
+   ===================================================== */
+
+.session-pending-order-notice {
+    align-items: flex-start;
+}
+
+.session-pending-order-notice .order-notice-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.session-pending-order-notice .order-button {
+    margin-top: 10px;
+
+    min-height: 42px;
+}
+
+.resto-order-checkout-anchor {
+    scroll-margin-top: 100px;
+
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .session-pending-order-notice .order-button {
+        width: 100%;
+    }
+
+    .resto-order-checkout-anchor {
+        scroll-margin-top: 80px;
+    }
+}
+
+/* =====================================================
+   WE KITCHEN — Pending Session Recovery
+   ===================================================== */
+
+.pending-recovery-panel {
+    border-color: #e6d6b8;
+
+    background: #fff;
+}
+
+.pending-recovery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 14px;
+
+    margin-top: 16px;
+}
+
+.pending-recovery-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border: 1px solid #e4e8ee;
+    border-radius: 12px;
+
+    background: #fff;
+}
+
+.pending-recovery-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+.pending-recovery-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 45px;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 11px;
+
+    background: #f6eddd;
+    color: #96723a;
+}
+
+.pending-recovery-card-header small {
+    color: #96723a;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+.pending-recovery-card-header h3 {
+    margin: 4px 0 0;
+
+    color: #14263d;
+
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.pending-recovery-types {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.pending-recovery-types span {
+    display: inline-flex;
+
+    padding: 6px 10px;
+
+    border: 1px solid #ebd9b9;
+    border-radius: 6px;
+
+    background: #fff6e6;
+    color: #926c32;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.pending-recovery-card p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.pending-recovery-card > button {
+    width: 100%;
+
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    .pending-recovery-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+    .pending-recovery-card {
+        padding: 14px;
+    }
+
+    .pending-recovery-panel .order-panel-heading {
+        flex-wrap: wrap;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Close Session Dialog
+|--------------------------------------------------------------------------
+*/
+
+.session-close-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    width: min(560px, calc(100% - 24px));
+
+    max-width: none;
+
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+
+    padding: 0;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    color: #14263d;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.24);
+}
+
+.session-close-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+
+    backdrop-filter: blur(3px);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Close Session Action
+|--------------------------------------------------------------------------
+*/
+
+button.session-close-action:not(:disabled) {
+    cursor: pointer;
+}
+
+button.session-close-action:active {
+    transform: none !important;
+
+    scale: 1 !important;
+
+    translate: none !important;
+
+    transition: none !important;
+}
+
+button.session-close-action:focus-visible {
+    outline: 2px solid #b38c4d;
+
+    outline-offset: 2px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Close Session Dialog
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 640px) {
+    .session-close-dialog {
+        width: calc(100% - 20px);
+
+        max-height: calc(100dvh - 24px);
+
+        border-radius: 16px;
+    }
+
+    .session-close-dialog footer {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+
+    .session-close-dialog footer button {
+        width: 100%;
+
+        min-width: 0;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Normal Session Closure History
+|--------------------------------------------------------------------------
+*/
+
+.session-history-icon.session-history-icon-closed {
+    background: #14263d;
+
+    color: #d5b785;
+
+    border: 1px solid #14263d;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Closed Session History Card
+|--------------------------------------------------------------------------
+*/
+
+.session-history-closed {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    margin-top: 8px;
+
+    padding: 13px 14px;
+
+    border: 1px solid #dce3eb;
+
+    border-left: 3px solid #b38c4d;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+}
+
+.session-history-closed > strong {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #14263d;
+}
+
+.session-history-closed > p {
+    margin: 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Historical Closing Location
+|--------------------------------------------------------------------------
+*/
+
+.session-history-closed-location {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 7px;
+
+    margin-top: 4px;
+
+    padding-top: 9px;
+
+    border-top: 1px solid #e2e8f0;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    color: #475569;
+
+    line-height: 1.5;
+}
+
+.session-history-closed-location svg {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+    color: #96723a;
+}
+
+.session-history-closed-location span {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Closure History
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 640px) {
+    .session-history-closed {
+        padding: 11px 12px;
+    }
+
+    .session-history-closed > strong {
+        font-size: 12px;
+    }
+
+    .session-history-closed > p {
+        font-size: 11px;
+    }
+
+    .session-history-closed-location {
+        font-size: 11px;
+    }
+}

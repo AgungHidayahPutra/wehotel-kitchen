@@ -128,6 +128,9 @@ Route::middleware([
         ->name('resto.')
         ->middleware('role:resto_staff')
         ->group(function () {
+
+            require __DIR__.'/resto-orders.php';
+
             Route::get(
                 '/orders',
                 [WorkspaceController::class, 'orders']

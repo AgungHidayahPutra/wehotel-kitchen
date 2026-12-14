@@ -1,0 +1,126 @@
+/*
+|--------------------------------------------------------------------------
+| History Summary
+|--------------------------------------------------------------------------
+*/
+
+button.history-summary-trigger,
+button.history-summary-trigger:hover,
+button.history-summary-trigger:active,
+button.history-summary-trigger:focus {
+    transform: none !important;
+    scale: 1 !important;
+    translate: none !important;
+    rotate: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| History Detail Trigger
+|--------------------------------------------------------------------------
+*/
+
+button.history-detail-trigger {
+    cursor: pointer;
+}
+
+button.history-detail-trigger:active {
+    transform: none !important;
+    scale: 1 !important;
+    translate: none !important;
+    transition: none !important;
+}
+
+/* ==========================================================
+   HISTORY PAGINATION BUTTONS
+   ========================================================== */
+
+button.history-pagination-button {
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #14263d;
+
+    cursor: pointer;
+
+    box-shadow: none;
+    transform: none;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+/* Active Hover */
+
+button.history-pagination-button:hover:not(:disabled) {
+    background: #f8f5ef;
+    border-color: #b38c4d;
+    color: #96723a;
+
+    transform: none;
+}
+
+/* Active Press */
+
+button.history-pagination-button:active:not(:disabled) {
+    background: #f3ebdd;
+    transform: none;
+}
+
+/* Keyboard Focus */
+
+button.history-pagination-button:focus-visible {
+    outline: 2px solid #b38c4d;
+    outline-offset: 3px;
+}
+
+/* Disabled Pagination */
+
+button.history-pagination-button:disabled,
+button.history-pagination-button:disabled:hover,
+button.history-pagination-button:disabled:active {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #cbd5e1 !important;
+
+    opacity: 1 !important;
+
+    cursor: default !important;
+
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+
+    box-shadow: none !important;
+}
+
+/* Disable Icon Animation */
+
+button.history-pagination-button:disabled svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+
+    color: inherit;
+
+    cursor: default !important;
+}
