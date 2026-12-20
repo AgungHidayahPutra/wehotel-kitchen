@@ -39,10 +39,18 @@ Route::middleware([
 
     Route::get('/dashboard', function (Request $request) {
         return match ($request->user()->role) {
-            WorkspaceAccess::ADMIN,
-            WorkspaceAccess::KITCHEN => Inertia::render('Dashboard'),
 
-            WorkspaceAccess::RESTO => app(WorkspaceController::class)->home(),
+            WorkspaceAccess::ADMIN => Inertia::render(
+                'Admin/Dashboard'
+            ),
+
+            WorkspaceAccess::KITCHEN => Inertia::render(
+                'Kitchen/Dashboard'
+            ),
+
+            WorkspaceAccess::RESTO => app(
+                WorkspaceController::class
+            )->home(),
 
             default => abort(403),
         };
@@ -78,6 +86,10 @@ Route::middleware([
             require __DIR__.'/admin-users.php';
 
             require __DIR__.'/admin-shifts.php';
+
+            require __DIR__.'/admin-printing.php';
+
+            require __DIR__.'/print-reprints.php';
 
             Route::get('/foundation', function () {
                 return Inertia::render('Admin/Foundation');
@@ -131,6 +143,8 @@ Route::middleware([
 
             require __DIR__.'/resto-orders.php';
 
+            require __DIR__.'/print-reprints.php';
+
             Route::get(
                 '/orders',
                 [WorkspaceController::class, 'orders']
@@ -157,6 +171,11 @@ Route::middleware([
         ->name('kitchen.')
         ->middleware('role:kitchen_staff')
         ->group(function () {
+
+            require __DIR__.'/kitchen-orders.php';
+
+            require __DIR__.'/print-reprints.php';
+
             Route::get('/display', function () {
                 return Inertia::render('Kitchen/Display');
             })->name('display');

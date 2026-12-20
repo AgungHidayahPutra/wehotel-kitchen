@@ -94,6 +94,7 @@ export const adminNavigation: NavigationGroup[] = [
             {
                 label: 'Manajemen Printer',
                 icon: Printer,
+                href: '/admin/printing',
             },
             {
                 label: 'Pengguna',

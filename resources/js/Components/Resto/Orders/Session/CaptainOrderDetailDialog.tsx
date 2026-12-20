@@ -17,6 +17,9 @@ import {
 import CheckoutDialog
     from '../Cart/CheckoutDialog';
 
+import CaptainOrderPrintPanel
+    from '@/Components/Printing/CaptainOrderPrintPanel';
+
 import {
     fetchRestoCaptainOrderDetail,
 } from '@/Services/restoOrderApi';
@@ -295,6 +298,12 @@ export default function CaptainOrderDetailDialog({
                             </strong>
                         </div>
                     </div>
+
+                    <CaptainOrderPrintPanel
+                        key={order.id}
+                        orderId={order.id}
+                        destination="resto"
+                    />
 
                     <small className="checkout-help">
                         Captain Order yang sudah diterbitkan

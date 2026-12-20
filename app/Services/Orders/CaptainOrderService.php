@@ -8,6 +8,7 @@ use App\Models\LocationCategory;
 use App\Models\OrderLocation;
 use App\Models\OrderSession;
 use App\Models\User;
+use App\Services\Printing\PrintJobEnqueuer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -17,7 +18,8 @@ class CaptainOrderService
     public function __construct(
         private readonly RestoOrderAccess $access,
         private readonly RestoMenuCatalog $catalog,
-        private readonly CaptainOrderNumberService $numbers
+        private readonly CaptainOrderNumberService $numbers,
+        private readonly PrintJobEnqueuer $printJobs
     ) {}
 
     /*
@@ -335,11 +337,28 @@ class CaptainOrderService
                     $lines
                 );
 
+                /*
+                |--------------------------------------------------------------------------
+                | 9. Generate original print jobs
+                |--------------------------------------------------------------------------
+                |
+                | Print jobs dibuat dalam transaksi yang sama
+                | dengan Captain Order dan Captain Order items.
+                |
+                */
+
+                $this->printJobs->enqueueOriginal(
+                    order: $this->detail($order->id),
+
+                    requestedByUserId: (int) $user->id
+                );
+
                 return [
                     'order_id' => $order->id,
 
                     'replayed' => false,
                 ];
+
             },
             3
         );

@@ -29,5 +29,16 @@ class AppServiceProvider extends ServiceProvider
                     ->by('login:'.$username.'|'.$request->ip()),
             ];
         });
+
+        /*
+        |--------------------------------------------------------------------------
+        | Windows Print Gateway Rate Limiter
+        |--------------------------------------------------------------------------
+        */
+
+        RateLimiter::for('print-gateway', function (Request $request) {
+            return Limit::perMinute(240)
+                ->by('print-gateway-ip:'.$request->ip());
+        });
     }
 }

@@ -1,0 +1,560 @@
+/* =====================================================
+   WE HOTEL - CAPTAIN ORDER PRINTING
+   ===================================================== */
+
+.cop-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+    background: #fff;
+    color: #243247;
+}
+
+.cop-panel *,
+.cop-panel *::before,
+.cop-panel *::after {
+    box-sizing: border-box;
+}
+
+.cop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cop-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.cop-heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eef3f8;
+    color: #274660;
+}
+
+.cop-heading h3 {
+    margin: 0 0 5px;
+    color: #172b43;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cop-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.cop-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #274660;
+    cursor: pointer;
+}
+
+.cop-refresh:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.cop-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cop-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.cop-spin {
+    animation: cop-spin 1s linear infinite;
+}
+
+@keyframes cop-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   PRINT STATUS
+   ===================================================== */
+
+.cop-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.cop-status-row > span:first-child {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cop-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.cop-status i {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.cop-status--neutral {
+    background: #edf2f7;
+    color: #475569;
+}
+
+.cop-status--blue {
+    background: #eaf2ff;
+    color: #1d4ed8;
+}
+
+.cop-status--green {
+    background: #eaf8ef;
+    color: #166534;
+}
+
+.cop-status--purple {
+    background: #f3edff;
+    color: #6d28d9;
+}
+
+.cop-status--red {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.cop-status--amber {
+    background: #fff5e5;
+    color: #92400e;
+}
+
+/* =====================================================
+   NOTICES
+   ===================================================== */
+
+.cop-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+}
+
+.cop-notice svg {
+    flex-shrink: 0;
+}
+
+.cop-notice p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.cop-notice--warning {
+    border-color: #f4d6a1;
+    background: #fff8eb;
+    color: #92400e;
+}
+
+.cop-notice--error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.cop-notice--success {
+    border-color: #bbdfc5;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.cop-help {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.cop-text-button {
+    margin-top: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* =====================================================
+   COLLAPSIBLE CONTENT
+   ===================================================== */
+
+.cop-details {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.cop-details summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px;
+    background: #f8fafc;
+    color: #243b53;
+    font-size: 12px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+}
+
+.cop-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.cop-details summary::after {
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border-right: 2px solid #64748b;
+    border-bottom: 2px solid #64748b;
+    transform: rotate(45deg);
+    content: "";
+}
+
+.cop-details[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.cop-details[open] summary {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cop-details-content {
+    padding: 12px;
+    min-width: 0;
+}
+
+/* =====================================================
+   RECEIPT PREVIEW
+   ===================================================== */
+
+.cop-receipt-stage {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #edf1f5;
+}
+
+.cop-receipt-stage pre {
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 auto;
+    padding: 18px 12px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #20252c;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    white-space: pre;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.cop-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.cop-button svg {
+    flex-shrink: 0;
+}
+
+.cop-button--primary {
+    background: #203951;
+    color: #fff;
+}
+
+.cop-button--primary:hover:not(:disabled) {
+    background: #14283b;
+}
+
+.cop-button--secondary {
+    border-color: #dce3eb;
+    background: #fff;
+    color: #274660;
+}
+
+.cop-button--secondary:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.cop-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cop-button:focus-visible,
+.cop-refresh:focus-visible,
+.cop-details summary:focus-visible,
+.cop-text-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* =====================================================
+   REPRINT FORM
+   ===================================================== */
+
+.cop-reprint-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.cop-reprint-form h4 {
+    margin: 0;
+    font-size: 13px;
+    color: #172b43;
+    font-weight: 700;
+}
+
+.cop-form-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.cop-form-meta strong {
+    color: #274660;
+    overflow-wrap: anywhere;
+}
+
+.cop-reprint-form label {
+    font-size: 12px;
+    font-weight: 650;
+    color: #243b53;
+}
+
+.cop-reprint-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 88px;
+    padding: 12px;
+    resize: vertical;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.cop-reprint-form textarea:focus {
+    outline: 2px solid #7892ad;
+    outline-offset: 1px;
+}
+
+.cop-reprint-form textarea:disabled {
+    background: #e9eef3;
+    color: #64748b;
+}
+
+.cop-form-help {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.cop-form-help span:last-child {
+    flex-shrink: 0;
+}
+
+.cop-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* =====================================================
+   PRINTING HISTORY
+   ===================================================== */
+
+.cop-history-count {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #e8edf3;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.cop-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.cop-history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.cop-history-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cop-history-heading > strong {
+    color: #172b43;
+    font-size: 12px;
+}
+
+.cop-history-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #64748b;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.cop-history-reason {
+    margin: 0;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .cop-panel {
+        padding: 13px;
+        gap: 12px;
+    }
+
+    .cop-heading-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cop-heading h3 {
+        font-size: 14px;
+    }
+
+    .cop-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cop-form-actions .cop-button {
+        width: 100%;
+    }
+
+    .cop-receipt-stage {
+        padding: 6px;
+    }
+
+    .cop-receipt-stage pre {
+        padding: 12px 8px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cop-spin {
+        animation: none;
+    }
+}
