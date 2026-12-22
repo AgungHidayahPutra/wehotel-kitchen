@@ -1,3 +1,5 @@
+import RecordingContextPanel from '@/Components/Kitchen/Shift/RecordingContextPanel';
+
 import {
     useEffect,
     useState,
@@ -30,6 +32,10 @@ import KitchenLayout
 
 import CaptainOrderDetailDialog
     from '@/Components/Kitchen/Orders/CaptainOrderDetailDialog';
+
+import FoodReleaseProgress, {
+    FoodReleaseStatus,
+} from '@/Components/Kitchen/Orders/FoodReleaseProgress';
 
 import {
     fetchKitchenCaptainOrders,
@@ -189,6 +195,8 @@ export default function Display() {
             subtitle="Penerimaan Captain Order khusus Kitchen."
         >
             <Head title="Kitchen Display" />
+
+            <RecordingContextPanel />
 
             <div className="kds-orders">
                 <section className="panel kds-toolbar">
@@ -373,9 +381,9 @@ export default function Display() {
                                                 </h3>
                                             </div>
 
-                                            <span className="kds-destination">
-                                                Kitchen
-                                            </span>
+                                            <FoodReleaseStatus
+                                                status={order.release_status}
+                                            />
                                         </div>
 
                                         <div className="kds-card-location">
@@ -403,27 +411,17 @@ export default function Display() {
                                             )}
                                         </div>
 
-                                        <div className="kds-card-quantity">
-                                            <div>
-                                                <span>
-                                                    Jenis menu
-                                                </span>
+                                        <div className="kds-card-release">
+                                            <small className="kds-card-menu-count">
+                                                {order.items_count} jenis menu
+                                            </small>
 
-                                                <strong>
-                                                    {order.items_count}
-                                                </strong>
-                                            </div>
-
-                                            <div>
-                                                <span>
-                                                    Total quantity
-                                                </span>
-
-                                                <strong>
-                                                    {order.total_quantity}
-                                                    {' qty'}
-                                                </strong>
-                                            </div>
+                                            <FoodReleaseProgress
+                                                total={order.total_quantity}
+                                                released={order.released_quantity}
+                                                remaining={order.remaining_quantity}
+                                                status={order.release_status}
+                                            />
                                         </div>
 
                                         <button
@@ -502,6 +500,9 @@ export default function Display() {
                 <CaptainOrderDetailDialog
                     key={selectedOrderId}
                     orderId={selectedOrderId}
+                    onUpdated={() =>
+                        setRevision(value => value + 1)
+                    }
                     onClose={() =>
                         setSelectedOrderId(null)
                     }

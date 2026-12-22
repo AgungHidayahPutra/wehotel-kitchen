@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CaptainOrderItem extends Model
 {
@@ -82,5 +83,13 @@ class CaptainOrderItem extends Model
     {
         return $this->status
             === self::STATUS_CANCELLED;
+    }
+
+    public function foodReleases(): HasMany
+    {
+        return $this->hasMany(
+            KitchenFoodRelease::class,
+            'captain_order_item_id'
+        );
     }
 }

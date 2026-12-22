@@ -112,4 +112,12 @@ class CaptainOrder extends Model
         return $this->status
             === self::STATUS_CANCELLED;
     }
+
+    public function foodReleases(): HasMany
+    {
+        return $this->hasMany(
+            KitchenFoodRelease::class,
+            'captain_order_id'
+        );
+    }
 }

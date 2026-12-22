@@ -1086,4 +1086,266 @@ class KitchenRosterTest extends TestCase
             );
         }
     }
+
+    /*
+|--------------------------------------------------------------------------
+| Kitchen Recording Context API
+|--------------------------------------------------------------------------
+*/
+
+    public function test_kitchen_recording_context_endpoint_uses_server_time(): void
+    {
+        $morning = $this->employee('K001');
+
+        $middle = $this->employee('K002');
+
+        $actor = $this->recordingActor($morning);
+
+        $this->actingAs($this->admin)
+            ->putJson(
+                '/admin/shifts/roster',
+                $this->payload([
+                    $this->assignment(
+                        $morning,
+                        'MORNING'
+                    ),
+
+                    $this->assignment(
+                        $middle,
+                        'MIDDLE'
+                    ),
+                ])
+            )
+            ->assertOk();
+
+        $this->travelTo(
+            Carbon::parse(
+                '2026-12-06 13:30:00',
+                'Asia/Jakarta'
+            )
+        );
+
+        /*
+         * Client-supplied time and employee identity
+         * must not override the server context.
+         */
+
+        $query = http_build_query([
+            'recorded_at' => '2026-12-07T02:00:00+07:00',
+
+            'operational_date' => '2026-12-07',
+
+            'employee_id' => $middle->id,
+        ]);
+
+        $response = $this->actingAs($actor)
+            ->withSession([
+                'password_hash_web' => $actor->getAuthPassword(),
+            ])
+            ->getJson(
+                '/kitchen/recording-context?'.$query
+            )
+            ->assertOk()
+            ->assertJsonPath(
+                'context.recorded_at',
+                '2026-12-06T13:30:00+07:00'
+            )
+            ->assertJsonPath(
+                'context.operational_date',
+                '2026-12-06'
+            )
+            ->assertJsonPath(
+                'context.reporting_shift.shift_code',
+                'MORNING'
+            )
+            ->assertJsonPath(
+                'context.roster.status',
+                'ready'
+            )
+            ->assertJsonPath(
+                'context.recorder.user_id',
+                $actor->id
+            )
+            ->assertJsonPath(
+                'context.recorder.employee_id',
+                $morning->id
+            )
+            ->assertJsonPath(
+                'context.recorder.is_scheduled',
+                true
+            )
+            ->assertJsonCount(
+                2,
+                'context.working_shifts'
+            )
+            ->assertJsonCount(
+                2,
+                'context.scheduled_employees'
+            )
+            ->assertJsonCount(
+                0,
+                'context.warnings'
+            );
+
+        $this->assertEqualsCanonicalizing(
+            ['MORNING', 'MIDDLE'],
+
+            array_column(
+                $response->json('context.working_shifts'),
+                'shift_code'
+            )
+        );
+
+        $this->assertEqualsCanonicalizing(
+            [$morning->id, $middle->id],
+
+            array_column(
+                $response->json('context.scheduled_employees'),
+                'employee_id'
+            )
+        );
+    }
+
+    public function test_kitchen_recording_context_endpoint_resolves_night_shift_without_roster(): void
+    {
+        $employee = $this->employee('K001');
+
+        $actor = $this->recordingActor($employee);
+
+        $this->travelTo(
+            Carbon::parse(
+                '2026-12-07 02:00:00',
+                'Asia/Jakarta'
+            )
+        );
+
+        $this->actingAs($actor)
+            ->withSession([
+                'password_hash_web' => $actor->getAuthPassword(),
+            ])
+            ->getJson('/kitchen/recording-context')
+            ->assertOk()
+            ->assertJsonPath(
+                'context.operational_date',
+                '2026-12-06'
+            )
+            ->assertJsonPath(
+                'context.reporting_shift.shift_code',
+                'NIGHT'
+            )
+            ->assertJsonPath(
+                'context.reporting_shift.starts_at',
+                '2026-12-06T23:00:00+07:00'
+            )
+            ->assertJsonPath(
+                'context.reporting_shift.ends_at',
+                '2026-12-07T07:00:00+07:00'
+            )
+            ->assertJsonPath(
+                'context.roster.status',
+                'missing'
+            )
+            ->assertJsonPath(
+                'context.roster.id',
+                null
+            )
+            ->assertJsonPath(
+                'context.recorder.is_scheduled',
+                null
+            )
+            ->assertJsonCount(
+                0,
+                'context.scheduled_employees'
+            )
+            ->assertJsonCount(
+                1,
+                'context.warnings'
+            );
+
+        /*
+         * Reading the recording context must not
+         * automatically create roster records.
+         */
+
+        $this->assertDatabaseCount(
+            'kitchen_shift_rosters',
+            0
+        );
+
+        $this->assertDatabaseCount(
+            'kitchen_shift_assignments',
+            0
+        );
+    }
+
+    public function test_kitchen_recording_context_endpoint_is_restricted_to_kitchen_staff(): void
+    {
+        $resto = $this->employee(
+            'R001',
+            'RESTO'
+        );
+
+        $restoUser = User::factory()->create([
+            'role' => 'resto_staff',
+
+            'employee_id' => $resto->id,
+
+            'is_active' => true,
+        ]);
+
+        foreach ([
+            $this->admin,
+            $restoUser,
+        ] as $actor) {
+
+            $this->actingAs($actor)
+                ->withSession([
+                    'password_hash_web' => $actor->getAuthPassword(),
+                ])
+                ->getJson('/kitchen/recording-context')
+                ->assertForbidden();
+        }
+
+        /*
+         * Unauthenticated users must not
+         * access the recording context.
+         */
+
+        auth()->guard('web')->logout();
+
+        $this->getJson(
+            '/kitchen/recording-context'
+        )->assertUnauthorized();
+    }
+
+    public function test_kitchen_recording_context_endpoint_requires_applicable_schedule(): void
+    {
+        $employee = $this->employee('K001');
+
+        $actor = $this->recordingActor($employee);
+
+        /*
+         * The published schedule becomes effective
+         * on December 5, 2026.
+         *
+         * No applicable schedule exists before it.
+         */
+
+        $this->travelTo(
+            Carbon::parse(
+                '2026-12-04 10:00:00',
+                'Asia/Jakarta'
+            )
+        );
+
+        $this->actingAs($actor)
+            ->withSession([
+                'password_hash_web' => $actor->getAuthPassword(),
+            ])
+            ->getJson('/kitchen/recording-context')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors([
+                'shift',
+            ]);
+    }
 }

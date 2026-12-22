@@ -77,27 +77,54 @@ class KitchenCaptainOrderService
         }
 
         /*
-         * Count active kitchen items only.
+         * Count active kitchen items.
          */
 
         $query->withCount([
-            'kitchenItems as items_count' => fn ($query) => $query->where(
-                'status',
-                '!=',
-                CaptainOrderItem::STATUS_CANCELLED
-            ),
+            'kitchenItems as items_count' => fn ($query) => $query
+                ->where(
+                    'status',
+                    '!=',
+                    CaptainOrderItem::STATUS_CANCELLED
+                ),
         ]);
 
         /*
-         * Calculate kitchen quantity only.
+         * Calculate original ordered quantity.
          */
 
         $query->withSum([
-            'kitchenItems as total_quantity' => fn ($query) => $query->where(
-                'status',
-                '!=',
-                CaptainOrderItem::STATUS_CANCELLED
-            ),
+            'kitchenItems as total_quantity' => fn ($query) => $query
+                ->where(
+                    'status',
+                    '!=',
+                    CaptainOrderItem::STATUS_CANCELLED
+                ),
+        ], 'quantity');
+
+        /*
+         * Calculate released quantity from
+         * the kitchen food release ledger.
+         *
+         * Only active kitchen items are included
+         * in Kitchen Display progress.
+         */
+
+        $query->withSum([
+            'foodReleases as released_quantity' => fn ($query) => $query
+                ->whereHas(
+                    'item',
+                    fn ($itemQuery) => $itemQuery
+                        ->where(
+                            'station_code',
+                            'KITCHEN'
+                        )
+                        ->where(
+                            'status',
+                            '!=',
+                            CaptainOrderItem::STATUS_CANCELLED
+                        )
+                ),
         ], 'quantity');
 
         $orders = $query
@@ -114,15 +141,28 @@ class KitchenCaptainOrderService
 
             'orders' => $orders
                 ->getCollection()
-                ->map(fn (CaptainOrder $order) => [
+                ->map(function (CaptainOrder $order) {
 
-                    ...$this->serializeOrder($order),
+                    $totalQuantity =
+                        (int) $order->total_quantity;
 
-                    'items_count' => (int) $order->items_count,
+                    $releasedQuantity =
+                        (int) ($order->released_quantity ?? 0);
 
-                    'total_quantity' => (int) $order->total_quantity,
+                    return [
 
-                ])
+                        ...$this->serializeOrder($order),
+
+                        'items_count' => (int) $order->items_count,
+
+                        'total_quantity' => $totalQuantity,
+
+                        ...$this->releaseProgress(
+                            $totalQuantity,
+                            $releasedQuantity
+                        ),
+                    ];
+                })
                 ->values()
                 ->all(),
 
@@ -155,11 +195,23 @@ class KitchenCaptainOrderService
                         '!=',
                         CaptainOrderItem::STATUS_CANCELLED
                     )
+                    ->withSum(
+                        'foodReleases as released_quantity',
+                        'quantity'
+                    )
                     ->orderBy('line_number'),
             ])
             ->findOrFail($id);
 
         $items = $order->kitchenItems;
+
+        $totalQuantity = (int) $items->sum(
+            'quantity'
+        );
+
+        $releasedQuantity = (int) $items->sum(
+            'released_quantity'
+        );
 
         return [
 
@@ -169,36 +221,115 @@ class KitchenCaptainOrderService
 
             'items_count' => $items->count(),
 
-            'total_quantity' => (int) $items->sum(
-                'quantity'
+            'total_quantity' => $totalQuantity,
+
+            ...$this->releaseProgress(
+                $totalQuantity,
+                $releasedQuantity
             ),
 
             'items' => $items
-                ->map(fn (CaptainOrderItem $item) => [
-
-                    'id' => $item->id,
-
-                    'line_number' => $item->line_number,
-
-                    'menu_code' => $item->menu_code,
-
-                    'menu_name' => $item->menu_name,
-
-                    'item_type' => $item->item_type,
-
-                    'station_code' => $item->station_code,
-
-                    'station_name' => $item->station_name,
-
-                    'quantity' => $item->quantity,
-
-                    'notes' => $item->notes,
-
-                    'status' => $item->status,
-
-                ])
+                ->map(
+                    fn (CaptainOrderItem $item) => $this
+                        ->serializeItem($item)
+                )
                 ->values()
                 ->all(),
+        ];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Kitchen Food Release Progress
+    |--------------------------------------------------------------------------
+    */
+
+    private function releaseProgress(
+        int $orderedQuantity,
+        int $releasedQuantity
+    ): array {
+
+        $remainingQuantity = max(
+            0,
+            $orderedQuantity - $releasedQuantity
+        );
+
+        $releaseStatus = match (true) {
+
+            $releasedQuantity === 0 => 'pending',
+
+            $remainingQuantity === 0 => 'released',
+
+            default => 'partial',
+        };
+
+        return [
+
+            'released_quantity' => $releasedQuantity,
+
+            'remaining_quantity' => $remainingQuantity,
+
+            'release_status' => $releaseStatus,
+        ];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Serialize Kitchen Order Item
+    |--------------------------------------------------------------------------
+    */
+
+    private function serializeItem(
+        CaptainOrderItem $item
+    ): array {
+
+        $quantity = (int) $item->quantity;
+
+        $releasedQuantity =
+            (int) ($item->released_quantity ?? 0);
+
+        $progress = $this->releaseProgress(
+            $quantity,
+            $releasedQuantity
+        );
+
+        $canRelease =
+            $progress['remaining_quantity'] > 0
+            && in_array(
+                $item->status,
+                [
+                    CaptainOrderItem::STATUS_NEW,
+                    CaptainOrderItem::STATUS_PREPARING,
+                    CaptainOrderItem::STATUS_READY,
+                ],
+                true
+            );
+
+        return [
+
+            'id' => $item->id,
+
+            'line_number' => $item->line_number,
+
+            'menu_code' => $item->menu_code,
+
+            'menu_name' => $item->menu_name,
+
+            'item_type' => $item->item_type,
+
+            'station_code' => $item->station_code,
+
+            'station_name' => $item->station_name,
+
+            'quantity' => $quantity,
+
+            'notes' => $item->notes,
+
+            'status' => $item->status,
+
+            ...$progress,
+
+            'can_release' => $canRelease,
         ];
     }
 

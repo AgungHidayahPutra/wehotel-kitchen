@@ -176,6 +176,14 @@ Route::middleware([
 
             require __DIR__.'/print-reprints.php';
 
+            require __DIR__.'/kitchen-shifts.php';
+
+            require __DIR__.'/kitchen-releases.php';
+
+            require __DIR__.'/kitchen-production.php';
+
+            require __DIR__.'/kitchen-dashboard.php';
+
             Route::get('/display', function () {
                 return Inertia::render('Kitchen/Display');
             })->name('display');

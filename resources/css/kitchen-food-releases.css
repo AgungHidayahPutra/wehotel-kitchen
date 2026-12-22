@@ -1,0 +1,940 @@
+/* ==================================================
+   KITCHEN FOOD RELEASES
+   ================================================== */
+
+.kfr-workspace,
+.kfr-detail-dialog {
+    --kfr-navy: #192f43;
+    --kfr-text: #172436;
+    --kfr-muted: #687587;
+    --kfr-border: #e1e6eb;
+    --kfr-light: #f5f7f9;
+    --kfr-gold: #927441;
+    --kfr-green: #27663b;
+}
+
+.kfr-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.kfr-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid var(--kfr-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--kfr-text);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 150ms ease;
+}
+
+.kfr-button:hover:not(:disabled) {
+    background: #edf1f5;
+}
+
+.kfr-button-primary {
+    border-color: var(--kfr-navy);
+    background: var(--kfr-navy);
+    color: #fff;
+}
+
+.kfr-button-primary:hover:not(:disabled) {
+    background: #29475f;
+}
+
+.kfr-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.kfr-button:focus-visible,
+.kfr-icon-button:focus-visible {
+    outline: 2px solid #b69b62;
+    outline-offset: 2px;
+}
+
+/* ==================================================
+   FILTER PANEL
+   ================================================== */
+
+.kfr-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+}
+
+.kfr-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.kfr-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #f2eee4;
+    color: var(--kfr-gold);
+}
+
+.kfr-panel-heading h2,
+.kfr-table-heading h2 {
+    margin: 0 0 5px;
+    color: var(--kfr-text);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.kfr-panel-heading p,
+.kfr-table-heading p {
+    margin: 0;
+    color: var(--kfr-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.kfr-refresh-button {
+    margin-left: auto;
+}
+
+.kfr-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kfr-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.kfr-field > span {
+    color: var(--kfr-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.kfr-field input,
+.kfr-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--kfr-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--kfr-text);
+    font-size: 13px;
+}
+
+.kfr-field select:disabled {
+    background: var(--kfr-light);
+    color: var(--kfr-muted);
+}
+
+.kfr-field input:focus-visible,
+.kfr-field select:focus-visible,
+.kfr-search-input:focus-within {
+    outline: 2px solid #b69b62;
+    outline-offset: 2px;
+}
+
+.kfr-search-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 12px;
+    border: 1px solid var(--kfr-border);
+    border-radius: 9px;
+    color: var(--kfr-muted);
+}
+
+.kfr-search-input svg {
+    flex-shrink: 0;
+}
+
+.kfr-search-input input {
+    padding-left: 0;
+    border: none;
+    background: transparent;
+}
+
+.kfr-search-input input:focus-visible {
+    outline: none;
+}
+
+.kfr-filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.kfr-filter-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--kfr-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.kfr-filter-hint svg {
+    flex-shrink: 0;
+}
+
+.kfr-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.kfr-option-loading {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--kfr-muted);
+}
+
+/* ==================================================
+   SUMMARY
+   ================================================== */
+
+.kfr-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kfr-summary-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.kfr-summary-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+}
+
+.kfr-summary-icon-gold {
+    background: #f2eee4;
+    color: var(--kfr-gold);
+}
+
+.kfr-summary-icon-navy {
+    background: #eaf0f5;
+    color: var(--kfr-navy);
+}
+
+.kfr-summary-icon-green {
+    background: #e7f5eb;
+    color: var(--kfr-green);
+}
+
+.kfr-summary-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.kfr-summary-card span {
+    color: var(--kfr-muted);
+    font-size: 13px;
+}
+
+.kfr-summary-card strong {
+    color: var(--kfr-text);
+    font-size: 30px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.kfr-summary-card small {
+    color: var(--kfr-muted);
+    font-size: 12px;
+}
+
+/* ==================================================
+   RELEASE TABLE
+   ================================================== */
+
+.kfr-table-panel {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.kfr-table-heading {
+    padding: 24px;
+}
+
+.kfr-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.kfr-table {
+    width: 100%;
+    min-width: 1180px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    color: var(--kfr-text);
+}
+
+.kfr-table th {
+    padding: 14px 13px;
+    border-top: 1px solid var(--kfr-border);
+    border-bottom: 1px solid var(--kfr-border);
+    background: var(--kfr-light);
+    color: var(--kfr-muted);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.kfr-table td {
+    padding: 17px 13px;
+    border-bottom: 1px solid var(--kfr-border);
+    line-height: 1.55;
+    vertical-align: middle;
+}
+
+.kfr-table tbody tr:hover > td {
+    background: #fafbfc;
+}
+
+.kfr-table tfoot td {
+    padding: 17px 13px;
+    background: var(--kfr-navy);
+    color: #fff;
+    font-weight: 750;
+    border-bottom: 0;
+}
+
+.kfr-table .kfr-quantity {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.kfr-quantity-value {
+    color: var(--kfr-green);
+    font-size: 17px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.kfr-co-number {
+    color: var(--kfr-navy);
+    white-space: nowrap;
+}
+
+.kfr-cell-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 120px;
+}
+
+.kfr-cell-stack small {
+    font-size: 11px;
+    color: var(--kfr-muted);
+}
+
+.kfr-cell-stack .kfr-recorder-warning {
+    color: #996b20;
+}
+
+.kfr-shift-badge,
+.kfr-roster-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.kfr-shift-badge {
+    background: #f2eee4;
+    color: #806239;
+    white-space: nowrap;
+}
+
+.kfr-roster-ready {
+    background: #e7f5eb;
+    color: var(--kfr-green);
+}
+
+.kfr-roster-missing,
+.kfr-roster-requires_review {
+    background: #fff3d9;
+    color: #805b23;
+}
+
+.kfr-roster-unknown {
+    background: #edf1f5;
+    color: var(--kfr-muted);
+}
+
+.kfr-table .kfr-action-heading,
+.kfr-table .kfr-action-cell {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    border-left: 1px solid var(--kfr-border);
+}
+
+.kfr-table .kfr-action-cell {
+    background: #fff;
+}
+
+.kfr-detail-button {
+    min-height: 36px;
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+/* ==================================================
+   PAGINATION
+   ================================================== */
+
+.kfr-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 24px;
+    font-size: 13px;
+    color: var(--kfr-muted);
+}
+
+.kfr-pagination-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ==================================================
+   LOADING, EMPTY STATE AND NOTICES
+   ================================================== */
+
+.kfr-empty,
+.kfr-error {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 220px;
+    padding: 26px;
+    text-align: center;
+    color: var(--kfr-muted);
+}
+
+.kfr-empty strong,
+.kfr-error strong {
+    font-size: 16px;
+    color: var(--kfr-text);
+}
+
+.kfr-empty p,
+.kfr-error p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.kfr-error {
+    color: #a04431;
+}
+
+.kfr-spinner {
+    animation: kfr-spin 900ms linear infinite;
+}
+
+@keyframes kfr-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.kfr-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.kfr-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.kfr-notice-warning {
+    background: #fcf5e6;
+    color: #805b23;
+    border: 1px solid #efddba;
+}
+
+.kfr-filter-panel .kfr-notice {
+    margin-top: 14px;
+}
+
+.kfr-notice ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+/* ==================================================
+   RELEASE DETAIL DIALOG
+   ================================================== */
+
+.kfr-detail-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(800px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    background: #fff;
+    color: var(--kfr-text);
+    box-shadow: 0 24px 90px rgba(15, 23, 42, 0.2);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.kfr-detail-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.kfr-detail-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+/*
+ * Lock document scrolling without using
+ * overflow:hidden on the body element.
+ */
+
+html:has(.kfr-detail-dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+    scrollbar-gutter: stable;
+}
+
+.kfr-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 18px;
+    padding: 24px;
+    border-bottom: 1px solid var(--kfr-border);
+}
+
+.kfr-dialog-header h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.kfr-dialog-header p {
+    margin: 0;
+    color: var(--kfr-muted);
+    font-size: 13px;
+}
+
+.kfr-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+    padding: 24px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
+.kfr-dialog-body > * {
+    flex-shrink: 0;
+}
+
+.kfr-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    border-top: 1px solid var(--kfr-border);
+}
+
+.kfr-icon-button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--kfr-text);
+    cursor: pointer;
+}
+
+.kfr-icon-button:hover {
+    background: var(--kfr-light);
+}
+
+/* ==================================================
+   DETAIL CONTENT
+   ================================================== */
+
+.kfr-release-highlight {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border-radius: 13px;
+    background: var(--kfr-navy);
+    color: #fff;
+}
+
+.kfr-highlight-icon {
+    flex-shrink: 0;
+    color: #d3b479;
+}
+
+.kfr-release-highlight > div:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kfr-release-highlight span,
+.kfr-release-highlight small {
+    color: #e1e6eb;
+    font-size: 12px;
+}
+
+.kfr-release-highlight strong {
+    font-size: 20px;
+}
+
+.kfr-highlight-quantity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+.kfr-highlight-quantity strong {
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.kfr-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.kfr-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--kfr-navy);
+}
+
+.kfr-detail-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.kfr-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kfr-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid var(--kfr-border);
+    border-radius: 10px;
+    background: var(--kfr-light);
+    overflow-wrap: anywhere;
+}
+
+.kfr-detail-grid > div > span:first-child {
+    font-size: 12px;
+    color: var(--kfr-muted);
+}
+
+.kfr-detail-grid strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.kfr-detail-grid-full {
+    grid-column: 1 / -1;
+}
+
+.kfr-detail-empty {
+    padding: 16px;
+    border: 1px dashed var(--kfr-border);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--kfr-muted);
+    line-height: 1.55;
+}
+
+.kfr-employee-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.kfr-employee-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid var(--kfr-border);
+    border-radius: 10px;
+}
+
+.kfr-employee-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f2eee4;
+    color: var(--kfr-gold);
+}
+
+.kfr-employee-card > div:nth-child(2) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kfr-employee-card strong {
+    font-size: 13px;
+}
+
+.kfr-employee-card small {
+    color: var(--kfr-muted);
+    font-size: 11px;
+}
+
+.kfr-employee-shifts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.kfr-section-caption {
+    margin: 0;
+    font-size: 12px;
+    color: var(--kfr-muted);
+    line-height: 1.5;
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media (max-width: 1100px) {
+    .kfr-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .kfr-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kfr-pagination {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .kfr-filter-panel,
+    .kfr-table-heading,
+    .kfr-pagination {
+        padding: 16px;
+    }
+
+    .kfr-panel-heading {
+        flex-wrap: wrap;
+    }
+
+    .kfr-refresh-button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .kfr-filter-grid,
+    .kfr-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kfr-filter-actions {
+        width: 100%;
+    }
+
+    .kfr-filter-actions .kfr-button {
+        flex: 1;
+    }
+
+    .kfr-detail-dialog {
+        width: calc(100% - 16px);
+        max-height: 94dvh;
+        border-radius: 15px;
+    }
+
+    .kfr-dialog-header,
+    .kfr-dialog-body,
+    .kfr-dialog-footer {
+        padding: 16px;
+    }
+
+    .kfr-release-highlight {
+        gap: 11px;
+        padding: 16px;
+    }
+
+    .kfr-release-highlight strong {
+        font-size: 17px;
+    }
+
+    .kfr-highlight-quantity strong {
+        font-size: 26px;
+    }
+
+    .kfr-employee-card {
+        flex-wrap: wrap;
+    }
+
+    .kfr-employee-shifts {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kfr-spinner {
+        animation: none;
+    }
+
+    .kfr-button {
+        transition: none;
+    }
+}
+
+/* ==================================================
+   RELEASE TABLE — PANEL SPACING
+   ================================================== */
+
+.kfr-table-panel {
+    padding: 24px;
+}
+
+.kfr-table-heading {
+    padding: 0 0 20px;
+}
+
+.kfr-table-scroll {
+    box-sizing: border-box;
+    border: 1px solid var(--kfr-border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.kfr-table th {
+    border-top: 0;
+}
+
+.kfr-pagination {
+    padding: 18px 0 0;
+}
+
+@media (max-width: 520px) {
+    .kfr-table-panel {
+        padding: 16px;
+    }
+
+    .kfr-table-heading {
+        padding: 0 0 16px;
+    }
+
+    .kfr-pagination {
+        padding: 16px 0 0;
+    }
+}

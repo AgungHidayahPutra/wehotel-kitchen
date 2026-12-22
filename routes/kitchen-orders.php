@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Kitchen\CaptainOrderController;
+use App\Http\Controllers\Kitchen\FoodReleaseController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,3 +21,17 @@ Route::get(
 )
     ->whereNumber('id')
     ->name('captain-orders.show');
+
+/*
+|--------------------------------------------------------------------------
+| Kitchen Food Release
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/captain-orders/{id}/items/{item}/release',
+    FoodReleaseController::class
+)
+    ->whereNumber('id')
+    ->whereNumber('item')
+    ->name('captain-orders.items.release');

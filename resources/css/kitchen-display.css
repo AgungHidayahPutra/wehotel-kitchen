@@ -630,3 +630,293 @@
         transition: none;
     }
 }
+
+/* ==================================================
+   KITCHEN FOOD RELEASE
+   ================================================== */
+
+.kds-release-status {
+    flex-shrink: 0;
+    align-items: center;
+    text-align: center;
+    line-height: 1.35;
+}
+
+.kds-release-status-pending {
+    background: #e9f0fc;
+    color: #305d9d;
+}
+
+.kds-release-status-partial {
+    background: #fff3d9;
+    color: #8b6421;
+}
+
+.kds-release-status-released {
+    background: #e7f5eb;
+    color: #27663b;
+}
+
+.kds-card-release,
+.kds-food-release-panel,
+.kds-release-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.kds-card-menu-count {
+    color: var(--kds-muted);
+    font-size: 12px;
+}
+
+.kds-release-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    background: var(--kds-light);
+    border-radius: 10px;
+}
+
+.kds-release-metrics > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.kds-release-metrics span {
+    color: var(--kds-muted);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.kds-release-metrics strong {
+    color: var(--kds-text);
+    font-size: 21px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.kds-release-done strong {
+    color: #27663b;
+}
+
+.kds-release-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e7ebef;
+}
+
+.kds-release-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #b69b62;
+    transition: width 180ms ease;
+}
+
+.kds-release-fill-released {
+    background: #368252;
+}
+
+.kds-release-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+}
+
+.kds-release-item-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.kds-release-item-header .kds-release-status {
+    max-width: 43%;
+}
+
+.kds-release-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kds-release-controls > span {
+    color: var(--kds-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.kds-release-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kds-release-step {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+}
+
+.kds-release-quantity {
+    min-width: 34px;
+    color: var(--kds-text);
+    font-size: 20px;
+    font-weight: 750;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.kds-release-action {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+
+.kds-release-confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e9d9b7;
+    border-radius: 10px;
+    background: #fcf8ef;
+}
+
+.kds-release-confirmation strong {
+    color: var(--kds-text);
+    font-size: 14px;
+}
+
+.kds-release-confirmation p {
+    margin: 0;
+    color: var(--kds-muted);
+    line-height: 1.55;
+    font-size: 12px;
+}
+
+.kds-release-confirm-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+}
+
+.kds-button-release {
+    border-color: #27663b;
+    background: #27663b;
+    color: #fff;
+}
+
+.kds-button-release:hover:not(:disabled) {
+    background: #1e512e;
+}
+
+.kds-release-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.kds-release-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.kds-release-notice-success {
+    background: #e7f5eb;
+    color: #27663b;
+    border: 1px solid #d0e9d6;
+}
+
+.kds-release-notice-warning {
+    background: #fcf5e6;
+    color: #805b23;
+    border: 1px solid #efddba;
+}
+
+.kds-release-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--kds-border);
+    border-radius: 11px;
+}
+
+.kds-release-summary-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: var(--kds-text);
+    font-size: 14px;
+}
+
+.kds-icon-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.kds-release-step:focus-visible,
+.kds-release-action:focus-visible,
+.kds-release-confirm-actions button:focus-visible {
+    outline: 2px solid #b69b62;
+    outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+    .kds-release-item-header {
+        flex-wrap: wrap;
+    }
+
+    .kds-release-item-header .kds-release-status {
+        max-width: 100%;
+    }
+
+    .kds-release-metrics {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .kds-release-metrics strong {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kds-release-fill {
+        transition: none;
+    }
+}
+
+/* ==================================================
+   KITCHEN DISPLAY — MODAL SCROLL LOCK
+   ================================================== */
+
+html:has(.kds-order-dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+    scrollbar-gutter: stable;
+}
+
+.kds-order-dialog {
+    overscroll-behavior: contain;
+}
+
+.kds-dialog-body {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}

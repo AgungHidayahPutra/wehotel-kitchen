@@ -140,10 +140,12 @@ export const kitchenNavigation: NavigationGroup[] = [
             {
                 label: 'Data Pengeluaran',
                 icon: Table2,
+                href: '/kitchen/expenditures',
             },
             {
                 label: 'Riwayat Produksi',
                 icon: History,
+                href: '/kitchen/production-history',
             },
             {
                 label: 'Laporan Kitchen',

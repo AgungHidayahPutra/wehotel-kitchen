@@ -1,0 +1,778 @@
+/*
+|--------------------------------------------------------------------------
+| Kitchen Dashboard
+|--------------------------------------------------------------------------
+*/
+
+.kdb-layout {
+    --kdb-navy: #192f43;
+    --kdb-text: #1d2939;
+    --kdb-muted: #78818e;
+    --kdb-border: #e3e7eb;
+    --kdb-light: #f4f6f8;
+    --kdb-gold: #a18343;
+    --kdb-green: #327b55;
+    --kdb-red: #ad4949;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.kdb-layout * {
+    box-sizing: border-box;
+}
+
+.kdb-layout h2,
+.kdb-layout h3,
+.kdb-layout p {
+    margin: 0;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Hero
+|--------------------------------------------------------------------------
+*/
+
+.kdb-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px;
+    color: #ffffff;
+    background: var(--kdb-navy);
+    border-radius: 18px;
+}
+
+.kdb-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.kdb-hero-top h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.kdb-hero-top p {
+    margin-top: 8px;
+    color: #c4ced7;
+    font-size: 14px;
+}
+
+.kdb-gold-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 18px;
+
+    color: #192f43;
+    background: #d5b780;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.kdb-gold-button:hover {
+    background: #e2c795;
+    color: #192f43;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reporting Shift
+|--------------------------------------------------------------------------
+*/
+
+.kdb-shift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kdb-shift-grid > div {
+    min-width: 0;
+    padding: 17px;
+    background: rgba(255, 255, 255, 0.075);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 11px;
+}
+
+.kdb-shift-grid small {
+    display: block;
+    margin-bottom: 9px;
+    color: #bdc9d3;
+    font-size: 12px;
+}
+
+.kdb-shift-grid strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Roster
+|--------------------------------------------------------------------------
+*/
+
+.kdb-roster {
+    padding-top: 4px;
+}
+
+.kdb-roster-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.kdb-roster-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.kdb-roster-heading h3 svg {
+    color: #d5b780;
+}
+
+.kdb-roster-heading p {
+    margin-top: 6px;
+    color: #bdc9d3;
+    font-size: 12px;
+}
+
+.kdb-roster-badge {
+    display: inline-flex;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kdb-roster--ready {
+    color: #c6f4d7;
+    background: rgba(88, 185, 127, 0.18);
+}
+
+.kdb-roster--missing,
+.kdb-roster--requires_review {
+    color: #f3dba9;
+    background: rgba(213, 183, 128, 0.17);
+}
+
+.kdb-employee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kdb-employee {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 160px;
+    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+}
+
+.kdb-employee-avatar {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+
+    color: #192f43;
+    background: #d5b780;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.kdb-employee strong {
+    display: block;
+    font-size: 13px;
+}
+
+.kdb-employee small {
+    display: block;
+    margin-top: 4px;
+    color: #bdc9d3;
+    font-size: 11px;
+}
+
+.kdb-roster-empty {
+    padding: 14px 0;
+    color: #c4ced7;
+    font-size: 13px;
+}
+
+.kdb-shift-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    color: #f1d9a6;
+    background: rgba(213, 183, 128, 0.12);
+    border: 1px solid rgba(213, 183, 128, 0.18);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kdb-roster .kdb-shift-warning {
+    margin-top: 14px;
+}
+
+.kdb-shift-warning svg {
+    flex-shrink: 0;
+}
+
+.kdb-shift-warning p + p {
+    margin-top: 5px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Section Heading and Buttons
+|--------------------------------------------------------------------------
+*/
+
+.kdb-section-heading,
+.kdb-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.kdb-section-heading h2,
+.kdb-panel-heading h2 {
+    color: var(--kdb-text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.kdb-section-heading p,
+.kdb-panel-heading p {
+    margin-top: 6px;
+    color: var(--kdb-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kdb-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 15px;
+    color: var(--kdb-navy);
+    background: #ffffff;
+    border: 1px solid var(--kdb-border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kdb-button:hover:not(:disabled) {
+    background: var(--kdb-light);
+}
+
+.kdb-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.kdb-panel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--kdb-navy);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kdb-panel-link:hover {
+    color: var(--kdb-gold);
+}
+
+.kdb-spinning {
+    animation: kdb-spin 1s linear infinite;
+}
+
+@keyframes kdb-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Metric Cards
+|--------------------------------------------------------------------------
+*/
+
+.kdb-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kdb-metric-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--kdb-border);
+    border-radius: 16px;
+}
+
+.kdb-metric-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.kdb-icon--navy {
+    color: var(--kdb-navy);
+    background: #e9eef3;
+}
+
+.kdb-icon--gold {
+    color: var(--kdb-gold);
+    background: #f4efe2;
+}
+
+.kdb-icon--green {
+    color: var(--kdb-green);
+    background: #e7f3eb;
+}
+
+.kdb-metric-card small {
+    display: block;
+    color: var(--kdb-muted);
+    font-size: 13px;
+}
+
+.kdb-metric-card strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--kdb-text);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.kdb-metric-card p {
+    margin-top: 8px;
+    color: var(--kdb-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Content
+|--------------------------------------------------------------------------
+*/
+
+.kdb-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px;
+}
+
+.kdb-panel {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--kdb-border);
+    border-radius: 16px;
+}
+
+.kdb-panel-heading {
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+
+.kdb-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Outstanding Orders
+|--------------------------------------------------------------------------
+*/
+
+.kdb-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kdb-order {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid var(--kdb-border);
+    border-radius: 12px;
+}
+
+.kdb-order-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kdb-order-top strong {
+    color: var(--kdb-navy);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.kdb-order-top p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    color: var(--kdb-text);
+    font-size: 13px;
+}
+
+.kdb-remaining-badge {
+    padding: 6px 10px;
+    color: #87652c;
+    background: #f8efd9;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kdb-order-time {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--kdb-muted);
+    font-size: 12px;
+}
+
+.kdb-progress-track {
+    display: flex;
+    height: 7px;
+    background: #e9edf0;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.kdb-progress-released {
+    height: 100%;
+    background: #368357;
+}
+
+.kdb-progress-cancelled {
+    height: 100%;
+    background: #d2b266;
+}
+
+.kdb-order-quantities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    color: var(--kdb-muted);
+    font-size: 12px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Recent Releases
+|--------------------------------------------------------------------------
+*/
+
+.kdb-release-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.kdb-release {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--kdb-border);
+}
+
+.kdb-release:first-child {
+    padding-top: 0;
+}
+
+.kdb-release:last-child {
+    border-bottom: none;
+}
+
+.kdb-release-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    color: var(--kdb-green);
+    background: #e7f3eb;
+    border-radius: 10px;
+}
+
+.kdb-release-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.kdb-release-copy strong {
+    display: block;
+    color: var(--kdb-text);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.kdb-release-copy span {
+    display: block;
+    margin-top: 5px;
+    color: var(--kdb-navy);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.kdb-release-copy p {
+    margin-top: 4px;
+    color: var(--kdb-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.kdb-release-quantity {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    color: var(--kdb-green);
+    background: #e7f3eb;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kdb-day-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 16px;
+    color: #ffffff;
+    background: var(--kdb-navy);
+    border-radius: 10px;
+}
+
+.kdb-day-total span {
+    font-size: 13px;
+}
+
+.kdb-day-total strong {
+    font-size: 20px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Empty and Error States
+|--------------------------------------------------------------------------
+*/
+
+.kdb-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 18px;
+    color: var(--kdb-muted);
+    background: var(--kdb-light);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kdb-empty svg {
+    color: #9aabb8;
+}
+
+.kdb-empty strong {
+    color: var(--kdb-text);
+    font-weight: 600;
+}
+
+.kdb-error {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px;
+    color: var(--kdb-red);
+    background: #fdf0f0;
+    border: 1px solid #f1dada;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.kdb-error > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.kdb-error p {
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Layout
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1500px) {
+    .kdb-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kdb-shift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1150px) {
+    .kdb-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .kdb-layout {
+        gap: 16px;
+    }
+
+    .kdb-hero {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .kdb-hero-top h2 {
+        font-size: 23px;
+    }
+
+    .kdb-gold-button {
+        width: 100%;
+    }
+
+    .kdb-metrics {
+        gap: 12px;
+    }
+
+    .kdb-metric-card {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .kdb-metric-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .kdb-metric-card strong {
+        font-size: 24px;
+    }
+
+    .kdb-panel {
+        padding: 16px;
+    }
+
+    .kdb-shift-grid > div {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    .kdb-metric-card {
+        flex-direction: column;
+    }
+
+    .kdb-shift-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kdb-employee {
+        width: 100%;
+    }
+
+    .kdb-release {
+        gap: 9px;
+    }
+
+    .kdb-release-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .kdb-release-quantity {
+        padding: 6px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kdb-spinning {
+        animation: none;
+    }
+}

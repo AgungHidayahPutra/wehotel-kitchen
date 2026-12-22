@@ -12,6 +12,7 @@ import {
     RefreshCw,
     LoaderCircle,
     AlertCircle,
+    CheckCircle2,
 } from 'lucide-react';
 
 import CaptainOrderPrintPanel
@@ -23,21 +24,25 @@ import {
 
 import type {
     KitchenCaptainOrderDetail,
-    KitchenItemStatus,
+    KitchenFoodReleaseResponse,
 } from '@/types/kitchen-orders';
+
+import FoodReleasePanel from './FoodReleasePanel';
+
+import FoodReleaseProgress, {
+    FoodReleaseStatus,
+} from './FoodReleaseProgress';
 
 interface Props {
     orderId: number;
     onClose: () => void;
+    onUpdated: () => void;
 }
 
-const statusLabels: Record<KitchenItemStatus, string> = {
-    new: 'Pesanan Baru',
-    preparing: 'Sedang Dimasak',
-    ready: 'Siap Disajikan',
-    released: 'Sudah Keluar',
-    cancelled: 'Dibatalkan',
-};
+interface ReleaseNotice {
+    kind: 'success' | 'warning';
+    message: string;
+}
 
 function formatDateTime(
     value: string | null,
@@ -61,6 +66,7 @@ function formatDateTime(
 export default function CaptainOrderDetailDialog({
     orderId,
     onClose,
+    onUpdated,
 }: Props) {
 
     const dialogRef =
@@ -81,6 +87,14 @@ export default function CaptainOrderDetailDialog({
 
     const [revision, setRevision] =
         useState(0);
+
+    const [releasingItemId, setReleasingItemId] =
+        useState<number | null>(null);
+
+    const [notice, setNotice] =
+        useState<ReleaseNotice | null>(null);
+
+    const releasing = releasingItemId !== null;
 
     /*
     |--------------------------------------------------------------------------
@@ -157,6 +171,61 @@ export default function CaptainOrderDetailDialog({
         revision,
     ]);
 
+    /*
+    |--------------------------------------------------------------------------
+    | Food Release Updates
+    |--------------------------------------------------------------------------
+    */
+
+    function handleClose(): void {
+
+        if (!releasing) {
+            onClose();
+        }
+    }
+
+    function handleReleased(
+        result: KitchenFoodReleaseResponse,
+    ): void {
+
+        const release = result.release;
+
+        const prefix = result.replayed
+            ? 'Konfirmasi sebelumnya ditemukan. Tidak ada pencatatan ganda.'
+            : `${release.quantity} porsi berhasil dicatat sebagai pengeluaran Kitchen.`;
+
+        setNotice({
+            kind: 'success',
+
+            message:
+                prefix
+                + ` Shift ${release.shift_name}, tanggal operasional ${release.operational_date}.`,
+        });
+
+        /*
+         * Reload both detail and the parent card.
+         * The POST has already succeeded.
+         */
+
+        setLoading(true);
+        setOrder(null);
+        setRevision(value => value + 1);
+        onUpdated();
+    }
+
+    function handleConflict(message: string): void {
+
+        setNotice({
+            kind: 'warning',
+            message,
+        });
+
+        setLoading(true);
+        setOrder(null);
+        setRevision(value => value + 1);
+        onUpdated();
+    }
+
     return (
         <dialog
             ref={dialogRef}
@@ -164,7 +233,7 @@ export default function CaptainOrderDetailDialog({
             aria-labelledby={titleId}
             onCancel={event => {
                 event.preventDefault();
-                onClose();
+                handleClose();
             }}
         >
             <header className="kds-dialog-header">
@@ -183,13 +252,30 @@ export default function CaptainOrderDetailDialog({
                     type="button"
                     className="kds-icon-button"
                     aria-label="Tutup detail Captain Order"
-                    onClick={onClose}
+                    disabled={releasing}
+                    onClick={handleClose}
                 >
                     <X size={22} />
                 </button>
             </header>
 
             <div className="kds-dialog-body">
+
+                {notice && (
+                    <div
+                        className={
+                            'kds-release-notice '
+                            + `kds-release-notice-${notice.kind}`
+                        }
+                        role={notice.kind === 'warning' ? 'alert' : 'status'}
+                    >
+                        {notice.kind === 'success'
+                            ? <CheckCircle2 size={20} />
+                            : <AlertCircle size={20} />}
+
+                        <span>{notice.message}</span>
+                    </div>
+                )}
 
                 {loading && (
                     <div className="kds-empty">
@@ -284,43 +370,43 @@ export default function CaptainOrderDetailDialog({
                             {order.items.map(item => (
                                 <article
                                     key={item.id}
-                                    className="kds-detail-item"
+                                    className="kds-detail-item kds-release-item"
                                 >
-                                    <Utensils
-                                        size={21}
-                                        className="kds-food-icon"
-                                    />
+                                    <div className="kds-release-item-header">
+                                        <Utensils
+                                            size={21}
+                                            className="kds-food-icon"
+                                        />
 
-                                    <div className="kds-item-info">
-                                        <strong>
-                                            {item.menu_name}
-                                        </strong>
+                                        <div className="kds-item-info">
+                                            <strong>{item.menu_name}</strong>
 
-                                        <small>
-                                            {item.menu_code}
-                                        </small>
+                                            <small>{item.menu_code}</small>
 
-                                        <span
-                                            className={
-                                                'kds-status '
-                                                + `kds-status-${item.status}`
-                                            }
-                                        >
-                                            {statusLabels[
-                                                item.status
-                                            ] ?? item.status}
-                                        </span>
+                                            {item.notes && (
+                                                <p className="kds-item-note">
+                                                    {item.notes}
+                                                </p>
+                                            )}
+                                        </div>
 
-                                        {item.notes && (
-                                            <p className="kds-item-note">
-                                                {item.notes}
-                                            </p>
-                                        )}
+                                        <FoodReleaseStatus
+                                            status={item.release_status}
+                                        />
                                     </div>
 
-                                    <strong className="kds-item-qty">
-                                        × {item.quantity}
-                                    </strong>
+                                    <FoodReleasePanel
+                                        orderId={order.id}
+                                        item={item}
+                                        disabled={releasing}
+                                        onBusyChange={busy =>
+                                            setReleasingItemId(
+                                                busy ? item.id : null,
+                                            )
+                                        }
+                                        onReleased={handleReleased}
+                                        onConflict={handleConflict}
+                                    />
                                 </article>
                             ))}
                         </div>
@@ -349,6 +435,23 @@ export default function CaptainOrderDetailDialog({
                             </div>
                         </div>
 
+                        <div className="kds-release-summary">
+                            <div className="kds-release-summary-heading">
+                                <strong>Progres pengeluaran CO</strong>
+
+                                <FoodReleaseStatus
+                                    status={order.release_status}
+                                />
+                            </div>
+
+                            <FoodReleaseProgress
+                                total={order.total_quantity}
+                                released={order.released_quantity}
+                                remaining={order.remaining_quantity}
+                                status={order.release_status}
+                            />
+                        </div>
+
                         <CaptainOrderPrintPanel
                             key={order.id}
                             orderId={order.id}
@@ -362,7 +465,8 @@ export default function CaptainOrderDetailDialog({
                 <button
                     type="button"
                     className="kds-button kds-button-primary"
-                    onClick={onClose}
+                    disabled={releasing}
+                    onClick={handleClose}
                 >
                     <X size={18} />
 
