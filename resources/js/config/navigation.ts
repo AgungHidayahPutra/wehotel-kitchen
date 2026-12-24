@@ -136,6 +136,7 @@ export const kitchenNavigation: NavigationGroup[] = [
             {
                 label: 'Sesi Shift',
                 icon: CalendarClock,
+                href: '/kitchen/shift-sessions',
             },
             {
                 label: 'Data Pengeluaran',
@@ -150,6 +151,7 @@ export const kitchenNavigation: NavigationGroup[] = [
             {
                 label: 'Laporan Kitchen',
                 icon: ChartNoAxesCombined,
+                href: '/kitchen/reports',
             },
             {
                 label: 'Keamanan Akun',

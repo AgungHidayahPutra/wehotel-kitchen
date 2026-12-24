@@ -5,14 +5,18 @@ namespace Tests\Feature;
 use App\Models\CaptainOrder;
 use App\Models\CaptainOrderItem;
 use App\Models\KitchenFoodRelease;
+use App\Models\KitchenShiftRoster;
 use App\Models\OrderSession;
 use App\Models\PrintJob;
 use App\Models\Shift;
 use App\Models\ShiftScheduleVersion;
 use App\Models\User;
+use App\Services\Reports\KitchenReportExcelService;
+use App\Services\Rosters\KitchenRecordingContextService;
 use Database\Seeders\ShiftSeeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use Tests\Support\CaptainOrderTestCase;
 
 class KitchenFoodReleaseTest extends CaptainOrderTestCase
@@ -2649,5 +2653,896 @@ class KitchenFoodReleaseTest extends CaptainOrderTestCase
             'kitchen_food_releases',
             3
         );
+    }
+
+    public function test_shift_overview_handles_overlapping_shifts_and_midnight(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        /*
+         * Morning and Middle overlap at 13.00.
+         * Only Morning is the reporting shift.
+         */
+
+        $this->travelTo(
+            $day->copy()->setTime(13, 0)
+        );
+
+        $orderId =
+            $this->createProductionHistoryOrder();
+
+        $itemId =
+            $this->productionHistoryItemId(
+                $orderId
+            );
+
+        $kitchen = $this->createStaff(
+            'KSO-001',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $response = $this->getJson(
+            '/kitchen/shift-overview'
+        )
+            ->assertOk()
+
+            ->assertJsonPath(
+                'context.operational_date',
+                $day->format('Y-m-d')
+            )
+
+            ->assertJsonPath(
+                'context.reporting_shift.shift_code',
+                'MORNING'
+            )
+
+            ->assertJsonPath(
+                'operational_day_summary.total_quantity',
+                1
+            );
+
+        /*
+         * Both working shifts must be active.
+         */
+
+        $windows = collect(
+            $response->json('windows')
+        )->keyBy('shift_code');
+
+        $this->assertSame(
+            'active',
+            $windows['MORNING']['timing_status']
+        );
+
+        $this->assertSame(
+            'active',
+            $windows['MIDDLE']['timing_status']
+        );
+
+        $this->assertTrue(
+            $windows['MORNING']['is_reporting']
+        );
+
+        $this->assertFalse(
+            $windows['MIDDLE']['is_reporting']
+        );
+
+        /*
+         * Middle must not receive overlapping
+         * reporting quantities.
+         */
+
+        $summaries = collect(
+            $response->json('reporting_summaries')
+        )->keyBy('shift_code');
+
+        $this->assertFalse(
+            $summaries->has('MIDDLE')
+        );
+
+        $this->assertSame(
+            1,
+            $summaries['MORNING']['total_quantity']
+        );
+
+        /*
+         * Release the second portion after
+         * midnight during the Night shift.
+         */
+
+        $this->travelTo(
+            $day
+                ->copy()
+                ->addDay()
+                ->setTime(1, 30)
+        );
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $response = $this->getJson(
+            '/kitchen/shift-overview'
+        )
+            ->assertOk()
+
+            ->assertJsonPath(
+                'context.operational_date',
+                $day->format('Y-m-d')
+            )
+
+            ->assertJsonPath(
+                'context.reporting_shift.shift_code',
+                'NIGHT'
+            )
+
+            ->assertJsonPath(
+                'operational_day_summary.total_quantity',
+                2
+            )
+
+            ->assertJsonPath(
+                'operational_day_summary.order_count',
+                1
+            );
+
+        $windows = collect(
+            $response->json('windows')
+        )->keyBy('shift_code');
+
+        $this->assertSame(
+            'elapsed',
+            $windows['MORNING']['timing_status']
+        );
+
+        $this->assertSame(
+            'active',
+            $windows['NIGHT']['timing_status']
+        );
+
+        $summaries = collect(
+            $response->json('reporting_summaries')
+        )->keyBy('shift_code');
+
+        $this->assertSame(
+            1,
+            $summaries['MORNING']['total_quantity']
+        );
+
+        $this->assertSame(
+            1,
+            $summaries['NIGHT']['total_quantity']
+        );
+
+        $this->assertSame(
+            2,
+            $summaries->sum('total_quantity')
+        );
+
+        /*
+         * Reading shift information must not
+         * create additional release records.
+         */
+
+        $this->assertDatabaseCount(
+            'kitchen_food_releases',
+            2
+        );
+    }
+
+    public function test_kitchen_can_open_shift_session_page(): void
+    {
+        $kitchen = $this->createStaff(
+            'SHIFTUI',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        $this->get('/kitchen/shift-sessions')
+            ->assertOk()
+            ->assertInertia(
+                fn ($page) => $page->component(
+                    'Kitchen/ShiftOverview'
+                )
+            );
+
+        $this->authenticate($this->resto);
+
+        $this->get('/kitchen/shift-sessions')
+            ->assertForbidden();
+    }
+
+    public function test_kitchen_report_merges_matching_partial_releases(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        $this->travelTo(
+            $day->copy()->setTime(10, 0)
+        );
+
+        $orderId = $this->createProductionHistoryOrder();
+
+        $itemId = $this->productionHistoryItemId(
+            $orderId
+        );
+
+        $kitchen = $this->createStaff(
+            'REPORT01',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $date = $day->toDateString();
+
+        $this->getJson(
+            '/kitchen/reports/data'
+            .'?date_from='.$date
+            .'&date_to='.$date
+        )
+            ->assertOk()
+            ->assertJsonPath(
+                'summary.order_count',
+                1
+            )
+            ->assertJsonPath(
+                'summary.release_count',
+                2
+            )
+            ->assertJsonPath(
+                'summary.total_quantity',
+                2
+            )
+            ->assertJsonPath(
+                'summary.row_count',
+                1
+            )
+            ->assertJsonPath(
+                'summary.group_count',
+                1
+            )
+            ->assertJsonPath(
+                'groups.0.rows.0.quantity',
+                2
+            )
+            ->assertJsonPath(
+                'groups.0.rows.0.release_count',
+                2
+            );
+    }
+
+    public function test_kitchen_report_separates_reporting_shifts(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        $this->travelTo(
+            $day->copy()->setTime(13, 0)
+        );
+
+        $orderId = $this->createProductionHistoryOrder();
+
+        $itemId = $this->productionHistoryItemId(
+            $orderId
+        );
+
+        $kitchen = $this->createStaff(
+            'REPORT02',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        /*
+         * First release during Morning reporting shift.
+         */
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        /*
+         * Second release after midnight.
+         *
+         * The operational date remains the same.
+         */
+
+        $this->travelTo(
+            $day->copy()
+                ->addDay()
+                ->setTime(1, 30)
+        );
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $date = $day->toDateString();
+
+        $this->getJson(
+            '/kitchen/reports/data'
+            .'?date_from='.$date
+            .'&date_to='.$date
+        )
+            ->assertOk()
+            ->assertJsonPath(
+                'summary.order_count',
+                1
+            )
+            ->assertJsonPath(
+                'summary.release_count',
+                2
+            )
+            ->assertJsonPath(
+                'summary.total_quantity',
+                2
+            )
+            ->assertJsonPath(
+                'summary.group_count',
+                2
+            )
+            ->assertJsonPath(
+                'groups.0.operational_date',
+                $date
+            )
+            ->assertJsonPath(
+                'groups.0.shift_code',
+                'MORNING'
+            )
+            ->assertJsonPath(
+                'groups.0.total_quantity',
+                1
+            )
+            ->assertJsonPath(
+                'groups.1.operational_date',
+                $date
+            )
+            ->assertJsonPath(
+                'groups.1.shift_code',
+                'NIGHT'
+            )
+            ->assertJsonPath(
+                'groups.1.total_quantity',
+                1
+            );
+    }
+
+    public function test_kitchen_report_preserves_overlapping_shift_employees(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        $this->travelTo(
+            $day->copy()->setTime(11, 0)
+        );
+
+        $orderId = $this->createProductionHistoryOrder();
+
+        $itemId = $this->productionHistoryItemId(
+            $orderId
+        );
+
+        $morning = $this->createStaff(
+            'REPORTMORNING',
+            'kitchen_staff'
+        );
+
+        $middle = $this->createStaff(
+            'REPORTMIDDLE',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($morning);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Resolve Published Schedule
+        |--------------------------------------------------------------------------
+        */
+
+        $context = app(
+            KitchenRecordingContextService::class
+        )->resolve(
+            $morning
+        );
+
+        $version = ShiftScheduleVersion::query()
+            ->findOrFail(
+                $context['reporting_shift']['schedule_version_id']
+            );
+
+        $windows = $version->windows()
+            ->get()
+            ->keyBy('shift_code');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Prepare Kitchen Roster
+        |--------------------------------------------------------------------------
+        */
+
+        $roster = KitchenShiftRoster::query()
+            ->create([
+
+                'operational_date' => $day->toDateString(),
+
+                'shift_schedule_version_id' => $version->id,
+
+                'revision' => 1,
+
+                'created_by' => $morning->id,
+
+                'updated_by' => $morning->id,
+            ]);
+
+        $roster->assignments()->create([
+
+            'shift_schedule_window_id' => $windows->get('MORNING')->id,
+
+            'employee_id' => $morning->employee->id,
+
+            'employee_code' => $morning->employee->employee_code,
+
+            'employee_name' => $morning->employee->name,
+        ]);
+
+        $roster->assignments()->create([
+
+            'shift_schedule_window_id' => $windows->get('MIDDLE')->id,
+
+            'employee_id' => $middle->employee->id,
+
+            'employee_code' => $middle->employee->employee_code,
+
+            'employee_name' => $middle->employee->name,
+        ]);
+
+        /*
+         * 11:00 — only Morning is active.
+         */
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        /*
+         * 13:00 — Morning and Middle are both active.
+         */
+
+        $this->travelTo(
+            $day->copy()->setTime(13, 0)
+        );
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $date = $day->toDateString();
+
+        $this->getJson(
+            '/kitchen/reports/data'
+            .'?date_from='.$date
+            .'&date_to='.$date
+        )
+            ->assertOk()
+            ->assertJsonPath(
+                'summary.order_count',
+                1
+            )
+            ->assertJsonPath(
+                'summary.total_quantity',
+                2
+            )
+            ->assertJsonPath(
+                'summary.group_count',
+                2
+            )
+            ->assertJsonPath(
+                'groups.0.shift_code',
+                'MORNING'
+            )
+            ->assertJsonCount(
+                1,
+                'groups.0.scheduled_employees'
+            )
+            ->assertJsonPath(
+                'groups.0.scheduled_employees.0.employee_id',
+                $morning->employee->id
+            )
+            ->assertJsonPath(
+                'groups.1.shift_code',
+                'MORNING'
+            )
+            ->assertJsonCount(
+                2,
+                'groups.1.scheduled_employees'
+            )
+            ->assertJsonPath(
+                'groups.1.scheduled_employees.1.employee_id',
+                $middle->employee->id
+            );
+    }
+
+    public function test_kitchen_can_open_report_page(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        /*
+         * Night shift after midnight.
+         */
+
+        $this->travelTo(
+            $day->copy()
+                ->addDay()
+                ->setTime(1, 30)
+        );
+
+        $kitchen = $this->createStaff(
+            'REPORTPAGE',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        $this->get('/kitchen/reports')
+            ->assertOk()
+            ->assertInertia(
+                fn ($page) => $page
+                    ->component('Kitchen/Reports')
+                    ->where(
+                        'initialDate',
+                        $day->toDateString()
+                    )
+                    ->where(
+                        'initialDateSource',
+                        'operational'
+                    )
+            );
+
+        /*
+         * Resto staff cannot access Kitchen reports.
+         */
+
+        $this->authenticate($this->resto);
+
+        $this->get('/kitchen/reports')
+            ->assertForbidden();
+    }
+
+    public function test_kitchen_report_excel_download_respects_shift_filter(): void
+    {
+        $day = now('Asia/Jakarta')
+            ->startOfDay();
+
+        $this->travelTo(
+            $day->copy()->setTime(10, 0)
+        );
+
+        $orderId = $this->createProductionHistoryOrder();
+
+        $itemId = $this->productionHistoryItemId(
+            $orderId
+        );
+
+        $kitchen = $this->createStaff(
+            'EXCEL01',
+            'kitchen_staff'
+        );
+
+        $this->authenticate($kitchen);
+
+        /*
+         * Release one portion during Morning.
+         */
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        $morningRelease =
+            KitchenFoodRelease::query()
+                ->where('captain_order_id', $orderId)
+                ->where('shift_code', 'MORNING')
+                ->firstOrFail();
+
+        /*
+         * Release another portion during Evening.
+         */
+
+        $this->travelTo(
+            $day->copy()->setTime(16, 0)
+        );
+
+        $this->releaseProductionHistoryFood(
+            $orderId,
+            $itemId,
+            1
+        );
+
+        /*
+         * Export Morning only.
+         */
+
+        $date = $day->toDateString();
+
+        $response = $this->getJson(
+            '/kitchen/reports/export'
+            .'?date_from='.$date
+            .'&date_to='.$date
+            .'&shift_id='.$morningRelease->shift_id
+        )
+            ->assertOk()
+            ->assertDownload(
+                "laporan-kitchen-{$date}_{$date}.xlsx"
+            );
+
+        $path = $response->baseResponse
+            ->getFile()
+            ->getPathname();
+
+        try {
+
+            $reader =
+                new Xlsx;
+
+            $spreadsheet = $reader->load(
+                $path
+            );
+
+            try {
+
+                $sheet = $spreadsheet->getActiveSheet();
+
+                $this->assertSame(
+                    'Tanggal',
+                    $sheet->getCell('A5')->getValue()
+                );
+
+                $this->assertSame(
+                    'No CO',
+                    $sheet->getCell('B5')->getValue()
+                );
+
+                $this->assertSame(
+                    $morningRelease->co_number,
+                    $sheet->getCell('B6')->getValue()
+                );
+
+                $this->assertSame(
+                    $morningRelease->menu_name,
+                    $sheet->getCell('C6')->getValue()
+                );
+
+                $this->assertSame(
+                    1,
+                    (int) $sheet
+                        ->getCell('D6')
+                        ->getValue()
+                );
+
+                $this->assertSame(
+                    '=SUM(D6:D6)',
+                    $sheet->getCell('D7')->getValue()
+                );
+
+                $this->assertSame(
+                    1,
+                    (int) $sheet
+                        ->getCell('D7')
+                        ->getCalculatedValue()
+                );
+
+            } finally {
+
+                $spreadsheet->disconnectWorksheets();
+            }
+
+        } finally {
+
+            if (is_file($path)) {
+
+                unlink($path);
+            }
+        }
+
+        /*
+         * Resto staff must not be able to export
+         * Kitchen reports.
+         */
+
+        $this->authenticate($this->resto);
+
+        $this->getJson(
+            '/kitchen/reports/export'
+            .'?date_from='.$date
+            .'&date_to='.$date
+        )->assertForbidden();
+    }
+
+    public function test_kitchen_report_excel_merges_date_and_shift_cells(): void
+    {
+        $report = [
+
+            'period' => [
+
+                'date_from' => '2026-12-01',
+
+                'date_to' => '2026-12-31',
+            ],
+
+            'summary' => [
+
+                'order_count' => 2,
+
+                'release_count' => 3,
+
+                'total_quantity' => 5,
+
+                'row_count' => 2,
+
+                'group_count' => 1,
+            ],
+
+            'groups' => [
+
+                [
+
+                    'operational_date' => '2026-12-21',
+
+                    'shift_id' => 1,
+
+                    'shift_code' => 'MORNING',
+
+                    'shift_name' => 'Morning',
+
+                    'roster_status' => 'ready',
+
+                    'scheduled_employees' => [
+
+                        [
+                            'employee_id' => 1,
+                            'employee_code' => 'EMP001',
+                            'employee_name' => 'Budi',
+                        ],
+
+                        [
+                            'employee_id' => 2,
+                            'employee_code' => 'EMP002',
+                            'employee_name' => 'Anggara',
+                        ],
+                    ],
+
+                    'rows' => [
+
+                        [
+
+                            'co_number' => '00009424',
+
+                            'menu_name' => 'Nasi Goreng Seafood',
+
+                            'quantity' => 3,
+                        ],
+
+                        [
+
+                            'co_number' => '00009425',
+
+                            'menu_name' => 'Kentang Goreng',
+
+                            'quantity' => 2,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $service = app(
+            KitchenReportExcelService::class
+        );
+
+        $spreadsheet = $service->build(
+            $report
+        );
+
+        try {
+
+            $sheet = $spreadsheet->getActiveSheet();
+
+            /*
+             * Verify merged operational date.
+             */
+
+            $this->assertContains(
+                'A6:A7',
+                array_values(
+                    $sheet->getMergeCells()
+                )
+            );
+
+            /*
+             * Verify merged shift.
+             */
+
+            $this->assertContains(
+                'E6:E7',
+                array_values(
+                    $sheet->getMergeCells()
+                )
+            );
+
+            /*
+             * Preserve leading zeroes in CO numbers.
+             */
+
+            $this->assertSame(
+                '00009424',
+                $sheet->getCell('B6')->getValue()
+            );
+
+            /*
+             * Verify historical employee names.
+             */
+
+            $this->assertSame(
+                "Morning\nBudi, Anggara",
+                $sheet->getCell('E6')->getValue()
+            );
+
+            /*
+             * Verify Excel formula.
+             */
+
+            $this->assertSame(
+                '=SUM(D6:D7)',
+                $sheet->getCell('D8')->getValue()
+            );
+
+            $this->assertSame(
+                5,
+                (int) $sheet
+                    ->getCell('D8')
+                    ->getCalculatedValue()
+            );
+
+        } finally {
+
+            $spreadsheet->disconnectWorksheets();
+        }
     }
 }

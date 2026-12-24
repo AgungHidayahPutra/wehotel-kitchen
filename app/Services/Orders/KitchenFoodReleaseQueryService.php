@@ -4,6 +4,7 @@ namespace App\Services\Orders;
 
 use App\Models\KitchenFoodRelease;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\LazyCollection;
 
 class KitchenFoodReleaseQueryService
 {
@@ -326,5 +327,102 @@ class KitchenFoodReleaseQueryService
                 $context['warnings'] ?? []
             ),
         ];
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| Historical Release Summary Per Reporting Shift
+|--------------------------------------------------------------------------
+*/
+
+    public function summaryByReportingShift(
+        array $filters = []
+    ): array {
+
+        /*
+         * Group by stable shift identity.
+         *
+         * Each release belongs to exactly
+         * one reporting shift.
+         */
+
+        $rows = $this->query($filters)
+            ->toBase()
+            ->select('shift_id')
+            ->selectRaw(
+                'COUNT(*) AS release_count,
+             COUNT(DISTINCT captain_order_id) AS order_count,
+             COALESCE(SUM(quantity), 0) AS total_quantity,
+             MAX(id) AS latest_release_id'
+            )
+            ->groupBy('shift_id')
+            ->get();
+
+        if ($rows->isEmpty()) {
+            return [];
+        }
+
+        /*
+         * Preserve historical shift labels
+         * from the latest matching release.
+         */
+
+        $snapshots = KitchenFoodRelease::query()
+            ->whereIn(
+                'id',
+                $rows->pluck('latest_release_id')
+            )
+            ->get([
+                'id',
+                'shift_code',
+                'shift_name',
+            ])
+            ->keyBy('id');
+
+        return $rows
+            ->map(function ($row) use ($snapshots) {
+
+                $snapshot = $snapshots->get(
+                    $row->latest_release_id
+                );
+
+                return [
+
+                    'shift_id' => (int) $row->shift_id,
+
+                    'shift_code' => $snapshot?->shift_code,
+
+                    'shift_name' => $snapshot?->shift_name,
+
+                    'release_count' => (int) $row->release_count,
+
+                    'order_count' => (int) $row->order_count,
+
+                    'total_quantity' => (int) $row->total_quantity,
+                ];
+            })
+            ->values()
+            ->all();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| Kitchen Food Release Report Entries
+|--------------------------------------------------------------------------
+*/
+
+    public function reportEntries(
+        array $filters
+    ): LazyCollection {
+
+        return $this->query($filters)
+            ->orderBy('operational_date')
+            ->orderBy('released_at')
+            ->orderBy('id')
+            ->cursor()
+            ->map(
+                fn (KitchenFoodRelease $release) => $this
+                    ->serializeRelease($release)
+            );
     }
 }

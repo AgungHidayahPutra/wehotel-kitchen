@@ -1,0 +1,758 @@
+/*
+|--------------------------------------------------------------------------
+| Kitchen Report Workspace
+|--------------------------------------------------------------------------
+*/
+
+.krep-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    color: #192d3e;
+}
+
+.krep-workspace h2,
+.krep-workspace p {
+    margin: 0;
+}
+
+.krep-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e3e6e9;
+    border-radius: 18px;
+    background: #ffffff;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Filter Heading
+|--------------------------------------------------------------------------
+*/
+
+.krep-filter-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.krep-heading-copy {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.krep-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #f1eee4;
+    color: #987b46;
+}
+
+.krep-heading-copy h2 {
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.krep-heading-copy p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #78818c;
+    line-height: 1.5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Report Period
+|--------------------------------------------------------------------------
+*/
+
+.krep-period-modes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid #e4e7eb;
+    border-radius: 10px;
+    background: #f5f6f7;
+}
+
+.krep-period-button {
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 7px;
+    background: transparent;
+    color: #65717e;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.krep-period-button.active {
+    color: #ffffff;
+    background: #192d3e;
+}
+
+.krep-period-button:hover:not(.active) {
+    background: #e9edf0;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Report Filter Form
+|--------------------------------------------------------------------------
+*/
+
+.krep-filter-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.krep-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 18px;
+    width: 100%;
+}
+
+.krep-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.krep-field > span {
+    font-size: 13px;
+    font-weight: 650;
+    color: #192d3e;
+}
+
+.krep-field input,
+.krep-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1px solid #dde1e6;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #192d3e;
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.krep-field input:focus,
+.krep-field select:focus {
+    border-color: #b39a65;
+    outline: 2px solid rgba(179, 154, 101, 0.2);
+}
+
+.krep-field input::placeholder {
+    color: #9ba3ad;
+}
+
+.krep-field select:disabled {
+    background: #f5f6f7;
+    color: #939ca6;
+}
+
+.krep-search {
+    position: relative;
+}
+
+.krep-search > svg {
+    position: absolute;
+    top: 14px;
+    left: 13px;
+    color: #87929e;
+    pointer-events: none;
+}
+
+.krep-search > input {
+    padding-left: 41px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Filter Actions
+|--------------------------------------------------------------------------
+*/
+
+.krep-filter-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+}
+
+.krep-filter-note {
+    color: #78818c;
+    font-size: 12px;
+}
+
+.krep-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.krep-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.krep-button.primary {
+    color: #ffffff;
+    background: #192d3e;
+    border-color: #192d3e;
+}
+
+.krep-button.secondary {
+    color: #192d3e;
+    background: #ffffff;
+    border-color: #e1e5e9;
+}
+
+.krep-button.primary:hover:not(:disabled) {
+    background: #294354;
+}
+
+.krep-button.secondary:hover:not(:disabled) {
+    background: #f5f6f7;
+}
+
+.krep-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Summary Metrics
+|--------------------------------------------------------------------------
+*/
+
+.krep-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.krep-metric {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px;
+    min-width: 0;
+    border: 1px solid #e3e6e9;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.krep-metric-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.krep-metric-icon.navy {
+    color: #29475c;
+    background: #eaf0f4;
+}
+
+.krep-metric-icon.gold {
+    color: #987b46;
+    background: #f3eee0;
+}
+
+.krep-metric-icon.green {
+    color: #327954;
+    background: #e5f3eb;
+}
+
+.krep-metric > div:last-child {
+    min-width: 0;
+}
+
+.krep-metric span,
+.krep-metric strong,
+.krep-metric small {
+    display: block;
+}
+
+.krep-metric span {
+    color: #78818c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.krep-metric strong {
+    margin-top: 6px;
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    color: #192d3e;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.krep-metric small {
+    margin-top: 8px;
+    color: #78818c;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Report Header
+|--------------------------------------------------------------------------
+*/
+
+.krep-report-heading {
+    padding: 15px 12px 28px;
+    text-align: center;
+}
+
+.krep-report-heading > span {
+    font-size: 12px;
+    font-weight: 750;
+    color: #9b8050;
+    letter-spacing: 1.5px;
+}
+
+.krep-report-heading h2 {
+    margin-top: 9px;
+    font-size: 22px;
+    font-weight: 750;
+    color: #192d3e;
+}
+
+.krep-report-heading p {
+    margin-top: 9px;
+    font-size: 14px;
+    color: #78818c;
+}
+
+.krep-table-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.krep-table-meta strong {
+    font-size: 15px;
+}
+
+.krep-table-meta > span {
+    color: #78818c;
+    font-size: 12px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Report Table
+|--------------------------------------------------------------------------
+*/
+
+.krep-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dfe3e7;
+    border-radius: 11px;
+}
+
+.krep-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13px;
+}
+
+.krep-table th,
+.krep-table td {
+    padding: 15px;
+    border-right: 1px solid #e4e7eb;
+    vertical-align: middle;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.krep-table th:last-child,
+.krep-table td:last-child {
+    border-right: 0;
+}
+
+.krep-table thead {
+    background: #d4b77f;
+    color: #192d3e;
+}
+
+.krep-table th {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-weight: 750;
+}
+
+.krep-table tbody td {
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.krep-table tbody + tbody tr:first-child td {
+    border-top: 2px solid #cbd1d7;
+}
+
+.krep-table .krep-group-start td {
+    border-top: 1px solid #cbd1d7;
+}
+
+.krep-table .krep-date-cell {
+    background: #f3f5f7;
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.krep-table .krep-co-cell {
+    font-weight: 650;
+    color: #294354;
+}
+
+.krep-menu-name {
+    display: block;
+    font-weight: 650;
+    color: #192d3e;
+    line-height: 1.6;
+}
+
+.krep-menu-code {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #8a949e;
+}
+
+.krep-table .krep-numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.krep-quantity {
+    font-size: 16px;
+    font-weight: 750;
+    color: #327954;
+}
+
+.krep-table .krep-shift-cell {
+    background: #fafbfc;
+    text-align: center;
+}
+
+.krep-shift-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.krep-shift-badge {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #f1eee4;
+    color: #876c3e;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.krep-shift-employees {
+    line-height: 1.8;
+    font-size: 13px;
+    font-weight: 600;
+    color: #192d3e;
+}
+
+.krep-roster-note {
+    color: #9b7939;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.krep-table tfoot {
+    color: #ffffff;
+    background: #192d3e;
+    font-weight: 750;
+}
+
+.krep-table tfoot td {
+    border-right: 0;
+    padding-top: 19px;
+    padding-bottom: 19px;
+}
+
+.krep-table-note {
+    margin-top: 16px !important;
+    color: #78818c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Empty, Loading and Error States
+|--------------------------------------------------------------------------
+*/
+
+.krep-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 20px;
+    gap: 13px;
+    text-align: center;
+}
+
+.krep-empty > svg {
+    color: #9eabb6;
+}
+
+.krep-empty p {
+    font-size: 12px;
+    color: #78818c;
+    line-height: 1.6;
+}
+
+.krep-loading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 210px;
+    border: 1px solid #e3e6e9;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #78818c;
+    font-size: 13px;
+}
+
+.krep-warning,
+.krep-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.krep-warning {
+    background: #fbf6e9;
+    border: 1px solid #eadcc0;
+    color: #967535;
+}
+
+.krep-error {
+    background: #fdf0ec;
+    border: 1px solid #edd1c8;
+    color: #a4523c;
+}
+
+.krep-warning > svg,
+.krep-error > svg {
+    flex-shrink: 0;
+}
+
+.krep-error p {
+    margin-top: 5px;
+}
+
+.krep-spinning {
+    animation: krep-spin 0.9s linear infinite;
+}
+
+@keyframes krep-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Layout
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+    .krep-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .krep-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .krep-workspace {
+        gap: 18px;
+    }
+
+    .krep-panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .krep-filter-heading {
+        flex-wrap: wrap;
+    }
+
+    .krep-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .krep-period-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .krep-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .krep-filter-actions {
+        width: 100%;
+    }
+
+    .krep-filter-actions > button {
+        flex: 1;
+    }
+
+    .krep-report-heading h2 {
+        font-size: 17px;
+    }
+
+    .krep-report-heading p {
+        font-size: 12px;
+    }
+
+    .krep-table th,
+    .krep-table td {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .krep-spinning {
+        animation: none;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Fix Report Filter Button Alignment
+|--------------------------------------------------------------------------
+*/
+
+.krep-workspace .krep-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.krep-workspace .krep-filter-actions > button.krep-button {
+    margin: 0 !important;
+    align-self: center;
+    min-height: 45px;
+    box-sizing: border-box;
+    line-height: 1.4;
+    padding: 10px 17px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Excel Export Button
+|--------------------------------------------------------------------------
+*/
+
+.krep-heading-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.krep-workspace .krep-heading-actions > .krep-button {
+    margin: 0 !important;
+    align-self: center;
+    min-height: 45px;
+    box-sizing: border-box;
+    line-height: 1.4;
+    padding: 10px 17px;
+}
+
+.krep-button.excel {
+    color: #ffffff;
+    background: #28754e;
+    border-color: #28754e;
+}
+
+.krep-button.excel:hover:not(:disabled) {
+    background: #1f6040;
+    border-color: #1f6040;
+}
+
+.krep-button.excel:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+    .krep-heading-actions {
+        width: 100%;
+    }
+
+    .krep-heading-actions > .krep-button {
+        flex: 1;
+    }
+}

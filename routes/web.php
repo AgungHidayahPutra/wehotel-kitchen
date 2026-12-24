@@ -184,6 +184,8 @@ Route::middleware([
 
             require __DIR__.'/kitchen-dashboard.php';
 
+            require __DIR__.'/kitchen-reports.php';
+
             Route::get('/display', function () {
                 return Inertia::render('Kitchen/Display');
             })->name('display');

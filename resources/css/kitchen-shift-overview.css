@@ -1,0 +1,782 @@
+/*
+|--------------------------------------------------------------------------
+| Kitchen Shift Overview
+|--------------------------------------------------------------------------
+*/
+
+.kso-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    color: #182b3b;
+}
+
+.kso-workspace h2,
+.kso-workspace h3,
+.kso-workspace h4,
+.kso-workspace p {
+    margin: 0;
+}
+
+.kso-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.kso-muted {
+    color: #78818c;
+    font-size: 13px;
+}
+
+.kso-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid #e2e5e9;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #182b3b;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.kso-refresh-button:hover:not(:disabled) {
+    background: #f5f6f7;
+}
+
+.kso-refresh-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Current Shift Hero
+|--------------------------------------------------------------------------
+*/
+
+.kso-hero {
+    padding: 28px;
+    background: #192d3e;
+    color: #ffffff;
+    border-radius: 18px;
+}
+
+.kso-hero-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.kso-hero-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.kso-hero-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border-radius: 13px;
+    background: rgba(215, 185, 127, 0.15);
+    color: #d7b97f;
+}
+
+.kso-hero-title span {
+    display: block;
+    margin-bottom: 5px;
+    color: #c7d1da;
+    font-size: 13px;
+}
+
+.kso-hero-title h2 {
+    font-size: 29px;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+.kso-current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: rgba(79, 169, 121, 0.18);
+    color: #a9dfbe;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.kso-current-badge > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8cdaa8;
+}
+
+.kso-context-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kso-context-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.kso-context-item > span {
+    font-size: 12px;
+    color: #c7d1da;
+}
+
+.kso-context-item > strong {
+    color: #ffffff;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Scheduled Team
+|--------------------------------------------------------------------------
+*/
+
+.kso-team {
+    margin-top: 26px;
+}
+
+.kso-team-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.kso-team-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.kso-team-heading h3 svg {
+    color: #d7b97f;
+}
+
+.kso-roster-badge {
+    display: inline-flex;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.kso-roster-badge.ready {
+    color: #b2e3c5;
+    background: rgba(79, 169, 121, 0.17);
+}
+
+.kso-roster-badge.missing,
+.kso-roster-badge.requires_review {
+    color: #e4c98d;
+    background: rgba(215, 185, 127, 0.14);
+}
+
+.kso-team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kso-team-member {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 15px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.kso-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f0ece1;
+    color: #8e7743;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.kso-team-member strong,
+.kso-team-member small {
+    display: block;
+}
+
+.kso-team-member strong {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.kso-team-member small {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #c7d1da;
+}
+
+.kso-team-empty {
+    color: #c7d1da;
+    font-size: 13px;
+}
+
+.kso-hero-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 14px;
+    border: 1px solid rgba(215, 185, 127, 0.15);
+    border-radius: 10px;
+    background: rgba(215, 185, 127, 0.09);
+    color: #ead6ab;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kso-hero-warning svg {
+    flex-shrink: 0;
+}
+
+.kso-hero-warning ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.kso-hero-warning li + li {
+    margin-top: 5px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Section Headings
+|--------------------------------------------------------------------------
+*/
+
+.kso-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.kso-section-heading h2 {
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.kso-section-heading p {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #78818c;
+    line-height: 1.6;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Shift Window Cards
+|--------------------------------------------------------------------------
+*/
+
+.kso-window-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.kso-window-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e5e9;
+    border-radius: 15px;
+}
+
+.kso-window-card.current {
+    border-color: #cbb17b;
+    box-shadow: inset 0 3px 0 #cbb17b;
+}
+
+.kso-window-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kso-window-code {
+    color: #88919c;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    font-weight: 650;
+}
+
+.kso-window-heading h3 {
+    margin-top: 5px;
+    font-size: 22px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.kso-timing-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kso-timing-badge.active {
+    background: #e5f3eb;
+    color: #2b754f;
+}
+
+.kso-timing-badge.upcoming {
+    background: #f7efd9;
+    color: #947435;
+}
+
+.kso-timing-badge.elapsed {
+    background: #eef0f3;
+    color: #727d8a;
+}
+
+.kso-window-type {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8d784b;
+}
+
+.kso-window-time {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 15px 14px 15px 42px;
+    border-radius: 10px;
+    background: #f4f6f7;
+}
+
+.kso-window-time > svg {
+    position: absolute;
+    left: 13px;
+    top: 16px;
+    color: #798590;
+}
+
+.kso-window-time > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.kso-window-time span {
+    font-size: 11px;
+    color: #78818c;
+}
+
+.kso-window-time strong {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 650;
+}
+
+.kso-window-team {
+    margin-top: 20px;
+}
+
+.kso-window-team h4 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.kso-employee-count {
+    margin-left: auto;
+    color: #78818c;
+    font-size: 12px;
+}
+
+.kso-window-employees {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.kso-employee {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kso-employee-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.kso-employee-copy strong,
+.kso-employee-copy small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.kso-employee-copy strong {
+    font-size: 13px;
+}
+
+.kso-employee-copy small {
+    font-size: 10px;
+    color: #78818c;
+    margin-top: 3px;
+}
+
+.kso-you {
+    padding: 5px 8px;
+    background: #edf1f5;
+    color: #526b80;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.kso-window-empty {
+    margin-top: 15px;
+    padding: 13px 10px;
+    border: 1px dashed #dfe3e7;
+    border-radius: 8px;
+    color: #78818c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.kso-current-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    color: #337c57;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.kso-current-note svg {
+    flex-shrink: 0;
+}
+
+.kso-schedule-note {
+    margin-top: 13px !important;
+    color: #78818c;
+    font-size: 12px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reporting Summary
+|--------------------------------------------------------------------------
+*/
+
+.kso-panel {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e2e5e9;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.kso-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    color: #192d3e;
+    font-weight: 650;
+}
+
+.kso-link:hover {
+    color: #a68b53;
+}
+
+.kso-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.kso-summary-item {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    gap: 8px;
+    border-radius: 11px;
+    background: #f4f6f7;
+}
+
+.kso-summary-item span {
+    font-size: 12px;
+    color: #687582;
+}
+
+.kso-summary-item strong {
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.kso-summary-item small {
+    font-size: 11px;
+    color: #78818c;
+}
+
+.kso-summary-item.green {
+    background: #edf6f0;
+}
+
+.kso-summary-item.green strong {
+    color: #2b754f;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reporting Summary Table
+|--------------------------------------------------------------------------
+*/
+
+.kso-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e5e9;
+    border-radius: 12px;
+}
+
+.kso-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.kso-table th,
+.kso-table td {
+    padding: 16px;
+    text-align: left;
+}
+
+.kso-table thead {
+    background: #f4f6f7;
+    color: #687582;
+}
+
+.kso-table th {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kso-table tbody td {
+    border-top: 1px solid #e9ebee;
+}
+
+.kso-table tbody tr:hover {
+    background: #fafbfc;
+}
+
+.kso-table .numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.kso-table-shift {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.kso-table td small {
+    display: block;
+    margin-top: 5px;
+    color: #78818c;
+    font-size: 10px;
+}
+
+.kso-table .kso-quantity {
+    color: #2b754f;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.kso-table tfoot {
+    background: #192d3e;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.kso-summary-note {
+    color: #78818c;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Loading and Errors
+|--------------------------------------------------------------------------
+*/
+
+.kso-loading {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e5e9;
+    border-radius: 15px;
+    color: #78818c;
+    font-size: 14px;
+}
+
+.kso-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    background: #fff3ed;
+    border: 1px solid #efcfba;
+    border-radius: 12px;
+    color: #9a5634;
+}
+
+.kso-error > svg {
+    flex-shrink: 0;
+}
+
+.kso-error strong {
+    display: block;
+    font-size: 14px;
+}
+
+.kso-error p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kso-spinning {
+    animation: kso-spin 0.9s linear infinite;
+}
+
+@keyframes kso-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Layout
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1200px) {
+    .kso-context-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .kso-workspace {
+        gap: 18px;
+    }
+
+    .kso-hero,
+    .kso-panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .kso-hero-title h2 {
+        font-size: 23px;
+    }
+
+    .kso-context-grid {
+        gap: 8px;
+    }
+
+    .kso-context-item {
+        padding: 12px;
+    }
+
+    .kso-context-item strong {
+        font-size: 14px;
+    }
+
+    .kso-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .kso-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kso-window-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kso-table th,
+    .kso-table td {
+        padding: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kso-spinning {
+        animation: none;
+    }
+}
